@@ -244,7 +244,8 @@ main.pg .lpage{display:block}
   const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const os = ios ? 'ios' : /Android/.test(ua) ? (/Firefox/.test(ua) ? 'firefox' : 'android') : /Firefox/.test(ua) ? 'firefox'
     : (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) ? 'mac-safari' : 'desktop-chromium';
-  const link = location.origin + location.pathname;
+  const APP_URL = 'https://samymity.github.io/order-journey/';
+  const link = (window.top === window && location.protocol === 'https:') ? location.origin + location.pathname : APP_URL;
   function status() {
     const st = $('instat'); if (!st) return;
     $('install').hidden = !ask; $('installed').hidden = !standalone;
