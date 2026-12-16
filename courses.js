@@ -43,7 +43,7 @@ window.PAGES = [
   it works out which pieces are on screen at every step, so the picture builds up like a movie.
   Pieces: frame jvm books tools beans m1 m2 m3 road pb lk db crew door cust heap note obj queue logs gc bad good
   data: { box: spot, slip: spot, open: true (door), note }   spots: cust desk ctrl rule repo db q logs
-  lesson.speed: milliseconds per step when Play is on (default 2400).
+  lesson.speed: milliseconds per step when Play is on (default 1000).
 */
 function doodleJourney(steps) {
   let on = [];
@@ -176,7 +176,7 @@ window.COURSES = [
             title: 'Spring Boot as a robot',
             minutes: 8,
             level: 'Beginner',
-            speed: 3400,
+            speed: 1000,
             summary: 'Watch a running service come to life as an ink-doodle robot, one piece per step: switch on, build the machines, open the door, then follow one request all the way through.',
             learn: [
               { text: 'What happens when the service switches on', at: 5 },

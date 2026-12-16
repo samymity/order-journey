@@ -150,7 +150,7 @@ main.pg .lpage{display:block}
 .dd .pc.on{opacity:1}
 .dd :is(path,rect,circle,ellipse,line){stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .dd .pc :is(path,rect,circle,ellipse,line):not(.nd){stroke-dasharray:1 0}
-.dd .pc.new :is(path,rect,circle,ellipse,line):not(.nd){stroke-dasharray:1;animation:ddraw 1.4s ease-out both}
+.dd .pc.new :is(path,rect,circle,ellipse,line):not(.nd){stroke-dasharray:1;animation:ddraw .8s ease-out both}
 @keyframes ddraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .dd text{fill:currentColor;stroke:none;font-size:21px;text-anchor:middle}
 .dd .t2{font-size:17px;fill:var(--mute)}
@@ -167,7 +167,7 @@ main.pg .lpage{display:block}
 @keyframes dspin{to{transform:rotate(360deg)}}
 .dd .leaf{transform-box:fill-box;transform-origin:top;transition:transform .9s}
 .dd .open .leaf{transform:scaleY(.12)}
-.dd .tok{transition:transform 1s cubic-bezier(.3,.7,.3,1),opacity .4s;opacity:0}
+.dd .tok{transition:transform .8s cubic-bezier(.3,.7,.3,1),opacity .4s;opacity:0}
 .dd .warn{fill:#c0392b;font-size:40px}
 @media (prefers-reduced-motion:reduce){.dd *{animation:none!important;transition:none!important}}
 /* visual pieces: pastel blocks with a dark outline and a solid lower edge */
@@ -480,7 +480,7 @@ function play() {
   if (timer) return stop();
   if (step === cur.l.steps.length - 1) { step = 0; show(); }
   $('play').textContent = '❚❚ Pause';
-  timer = setInterval(() => { if (step >= cur.l.steps.length - 1) return stop(); go(1); }, cur.l.speed || 2400);
+  timer = setInterval(() => { if (step >= cur.l.steps.length - 1) return stop(); go(1); }, cur.l.speed || 1000);
 }
 
 $('prev').onclick = () => { stop(); go(-1); };
