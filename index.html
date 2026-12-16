@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#fff4dd">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fde3b4,#1f170e);--panel:light-dark(#fff4dd,#2a2016);--ink:light-dark(#2b2418,#f3e8d6);--mute:light-dark(#8a7350,#b9a382);
@@ -138,6 +138,38 @@ main.pg .lpage{display:block}
 .learn li.ok{color:var(--ink)}
 .learn li.ok::before{background:var(--sage2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7l3 3 5-6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");border-color:var(--sage2)}
 
+
+/* ink-doodle visual: one hand-drawn scene; each step draws on new pieces */
+.dd{inset:-20px -26px -2px}
+#stage.big{min-height:400px}
+.stagewrap:has(#stage.big){min-height:540px}
+@media (max-width:700px){#stage.big{min-height:230px}.stagewrap:has(#stage.big){min-height:360px}}
+@media (max-width:700px){.dd{inset:-24px -10px -2px}}
+.dd svg{display:block;width:100%;height:100%;font-family:"Patrick Hand","Comic Sans MS",cursive;color:var(--ink)}
+.dd .pc{opacity:0;transition:opacity .5s}
+.dd .pc.on{opacity:1}
+.dd :is(path,rect,circle,ellipse,line){stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.dd .pc :is(path,rect,circle,ellipse,line):not(.nd){stroke-dasharray:1 0}
+.dd .pc.new :is(path,rect,circle,ellipse,line):not(.nd){stroke-dasharray:1;animation:ddraw 1.4s ease-out both}
+@keyframes ddraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dd text{fill:currentColor;stroke:none;font-size:21px;text-anchor:middle}
+.dd .t2{font-size:17px;fill:var(--mute)}
+.dd .ls{text-anchor:start}
+.dd .f1{fill:color-mix(in srgb,var(--lav) 55%,var(--panel))}.dd .f2{fill:color-mix(in srgb,var(--blue) 55%,var(--panel))}
+.dd .f3{fill:color-mix(in srgb,var(--peach) 55%,var(--panel))}.dd .f4{fill:color-mix(in srgb,var(--green) 55%,var(--panel))}
+.dd .f5{fill:color-mix(in srgb,var(--yellow) 70%,var(--panel))}
+.dd .nd{stroke-dasharray:9 7}
+.dd .pc.focus>:is(rect,ellipse,path):not(.nd){stroke:var(--sage2);stroke-width:4}
+.dd .pc.focus{animation:dwob 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dwob{50%{transform:rotate(-1deg) scale(1.025)}}
+.dd .gear{transform-box:fill-box;transform-origin:center}
+.dd .pc.focus .gear{animation:dspin 2s linear infinite}
+@keyframes dspin{to{transform:rotate(360deg)}}
+.dd .leaf{transform-box:fill-box;transform-origin:top;transition:transform .9s}
+.dd .open .leaf{transform:scaleY(.12)}
+.dd .tok{transition:transform 1s cubic-bezier(.3,.7,.3,1),opacity .4s;opacity:0}
+.dd .warn{fill:#c0392b;font-size:40px}
+@media (prefers-reduced-motion:reduce){.dd *{animation:none!important;transition:none!important}}
 /* visual pieces: pastel blocks with a dark outline and a solid lower edge */
 #stage>div{position:absolute;transition:all .55s cubic-bezier(.3,.7,.3,1)}
 #stage>.gone{opacity:0;transform:translate(-50%,-60px)!important}
@@ -298,6 +330,8 @@ function sync(st, list) {
   }
   old.forEach(e => { e.dataset.k = ''; e.classList.add('gone'); setTimeout(() => e.remove(), 550); });
 }
+const DOODLE = `<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><filter id="ddrough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><g filter="url(#ddrough)"><g class="pc" id="p-frame"><rect x="110" y="20" width="640" height="525" rx="26"/><text class="ls" x="132" y="50">🤖 order-service · the robot</text></g><g class="pc" id="p-tools"><rect x="160" y="72" width="132" height="46" rx="8" class="f5"/><text x="226" y="101">🧰 Gradle tools</text></g><g class="pc" id="p-jvm"><ellipse cx="420" cy="95" rx="74" ry="28" class="f1"/><text x="420" y="101">🗣️ JVM</text></g><g class="pc" id="p-books"><rect x="540" y="70" width="84" height="50" rx="4" class="f2"/><text x="582" y="101">📜 code</text><rect x="632" y="70" width="96" height="50" rx="4" class="f3"/><text x="680" y="101">⚙️ config</text></g><g class="pc" id="p-beans"><text class="t2" x="480" y="180">🏭 machines = beans (built once, shared)</text></g><g class="pc" id="p-m1"><rect x="268" y="195" width="124" height="72" rx="10" class="f2"/><g class="gear"><circle cx="290" cy="216" r="10"/><path d="M290 202v-4M290 230v4M276 216h-4M304 216h4"/></g><text x="330" y="250">Controller</text></g><g class="pc" id="p-m2"><rect x="418" y="195" width="124" height="72" rx="10" class="f1"/><g class="gear"><circle cx="440" cy="216" r="10"/><path d="M440 202v-4M440 230v4M426 216h-4M454 216h4"/></g><text x="480" y="250">RuleService</text></g><g class="pc" id="p-m3"><rect x="568" y="195" width="124" height="72" rx="10" class="f4"/><g class="gear"><circle cx="590" cy="216" r="10"/><path d="M590 202v-4M590 230v4M576 216h-4M604 216h4"/></g><text x="630" y="250">Repository</text></g><g class="pc" id="p-door"><rect class="leaf f3" x="98" y="200" width="24" height="100" rx="3"/><text class="t2" x="110" y="322">:8090</text></g><g class="pc" id="p-crew"><circle cx="168" cy="212" r="7"/><path d="M168 219V242M157 228H179M168 242L160 257M168 242L176 257"/><circle cx="195" cy="212" r="7"/><path d="M195 219V242M184 228H206M195 242L187 257M195 242L203 257"/><circle cx="222" cy="212" r="7"/><path d="M222 219V242M211 228H233M222 242L214 257M222 242L230 257"/><text class="t2" x="195" y="285">👷 crew = threads</text></g><g class="pc" id="p-note"><rect x="150" y="318" width="96" height="66" rx="4" class="f5"/><path d="M162 340h70M162 356h70M162 372h50"/><text class="t2" x="198" y="406">📝 notepad (stack)</text></g><g class="pc" id="p-heap"><rect x="290" y="410" width="330" height="112" rx="14" class="f4"/><text class="ls" x="306" y="438">🏬 heap = common godown</text></g><g class="pc" id="p-obj"><rect x="430" y="458" width="38" height="30" rx="4" class="f3"/><text x="449" y="480">📦</text><path class="nd" d="M246 352C330 352 380 470 428 472"/></g><g class="pc" id="p-queue"><rect x="372" y="318" width="20" height="20" rx="3" class="f5"/><rect x="398" y="318" width="20" height="20" rx="3" class="f5"/><rect x="424" y="318" width="20" height="20" rx="3" class="f5"/><rect x="450" y="318" width="20" height="20" rx="3" class="f5"/><rect x="476" y="318" width="20" height="20" rx="3" class="f5"/><text class="t2" x="430" y="360">⏳ audit line (queue)</text></g><g class="pc" id="p-logs"><rect x="598" y="300" width="116" height="62" rx="4" class="f1"/><path d="M656 300v62"/><text x="656" y="388" class="t2">📒 record book (logs)</text></g><g class="pc" id="p-gc"><circle cx="668" cy="440" r="7"/><path d="M668 447V470M657 456H679M668 470L660 485M668 470L676 485"/><path d="M680 458L708 506M700 500l16 10"/><text class="t2" x="684" y="530">🧹 GC janitor</text></g><g class="pc" id="p-cust"><circle cx="55" cy="212" r="7"/><path d="M55 219V242M44 228H66M55 242L47 257M55 242L63 257"/><text class="t2" x="55" y="285">🙋 customer</text></g><g class="pc" id="p-road"><path class="nd" d="M792 30C780 150 802 300 790 535" style="stroke-width:3"/><path class="nd" d="M750 232H790"/><text class="t2" x="790" y="556">🛣️ VPN road</text></g><g class="pc" id="p-pb"><rect x="830" y="80" width="150" height="62" rx="8" class="f2"/><text x="905" y="107">📞 phonebook</text><text class="t2" x="905" y="129">Service history / DNS</text></g><g class="pc" id="p-lk"><rect x="830" y="200" width="150" height="62" rx="8" class="f3"/><text x="905" y="227">🔐 locker</text><text class="t2" x="905" y="249">Vault</text></g><g class="pc" id="p-db"><path d="M840 385v62a65 14 0 0 0 130 0v-62" class="f2"/><ellipse cx="905" cy="385" rx="65" ry="14" class="f2"/><text x="905" y="425">🗄️ Mongo DB</text><text class="t2" x="905" y="447">dev :27017</text></g><g class="pc" id="p-bad"><text class="warn" x="480" y="212">✗</text><text class="t2" x="480" y="292" style="fill:#c0392b">field on a shared machine!</text></g><g class="pc" id="p-good"><text class="warn" x="272" y="340" style="fill:#3d7a2f">✓</text></g></g><g class="tok" id="t-box"><rect x="-15" y="-12" width="30" height="24" rx="4" class="f3"/><text y="7" style="font-size:16px">📦</text></g><g class="tok" id="t-slip"><rect x="-12" y="-9" width="24" height="18" rx="2" class="f5"/><text y="6" style="font-size:13px">✉</text></g></svg>`;
+const DOODLE_SPOTS = { cust: [80, 262], desk: [232, 300], ctrl: [330, 292], rule: [480, 292], repo: [630, 292], db: [905, 478], q: [436, 328], logs: [626, 331] };
 const has = (a, i) => Array.isArray(a) && a.includes(i);
 const VISUALS = {
   bars(st, d) {
@@ -323,6 +357,25 @@ const VISUALS = {
     const list = [{ k: 'pile', c: 'pile', s: {} }];
     d.items.forEach((v, i) => list.push({ k: 's' + v, c: 'blk it' + (d.top && i === d.items.length - 1 ? ' top' : ''), h: esc(v), s: { '--f': PASTEL[i % PASTEL.length], bottom: (12 + i * 54) + 'px', opacity: 1 }, from: { bottom: '300px', opacity: 0 } }));
     sync(st, list);
+  },
+  doodle(st, d) {
+    let w = st.querySelector('.dd');
+    if (!w) {
+      w = document.createElement('div'); w.className = 'dd'; w.innerHTML = DOODLE; st.append(w);
+      w.querySelectorAll('.pc :is(path,rect,circle,ellipse,line):not(.nd)').forEach(e => e.setAttribute('pathLength', '1'));
+    }
+    const on = new Set(d.show || []), fo = new Set(d.focus || []);
+    w.querySelectorAll('.pc').forEach(g => {
+      const id = g.id.slice(2), was = g.classList.contains('on'), now = on.has(id);
+      g.classList.toggle('on', now); g.classList.toggle('new', now && !was); g.classList.toggle('focus', fo.has(id));
+    });
+    w.querySelector('#p-door').classList.toggle('open', !!d.open);
+    [['box', d.box], ['slip', d.slip]].forEach(([id, spot]) => {
+      const t = w.querySelector('#t-' + id), p = DOODLE_SPOTS[spot];
+      if (!p) { t.style.opacity = 0; return; }
+      if (t.style.opacity !== '1') { t.style.transition = 'none'; t.style.transform = `translate(${p[0]}px,${p[1]}px)`; t.getBoundingClientRect(); t.style.transition = ''; }
+      t.style.transform = `translate(${p[0]}px,${p[1]}px)`; t.style.opacity = 1;
+    });
   },
   flow(st, d) {
     const n = d.nodes.length, x = i => `calc(${6 + i * 88 / (n - 1)}%)`;
@@ -400,6 +453,7 @@ function show() {
   $('idea').innerHTML = S.idea ? '<b>Key idea</b><br>' + inl(S.idea) : '';
   $('cap').textContent = D.note || '';
   $('stats').innerHTML = (S.stats || []).map(([k, v]) => `<div class="stat">${esc(k)}<b>${esc(v)}</b></div>`).join('');
+  $('stage').classList.toggle('big', L.visual === 'doodle');
   (VISUALS[L.visual] || (() => {}))($('stage'), D);
   const learn = (L.learn || []).map(x => typeof x === 'string' ? { text: x } : x);
   const atEnd = step === L.steps.length - 1;
@@ -426,7 +480,7 @@ function play() {
   if (timer) return stop();
   if (step === cur.l.steps.length - 1) { step = 0; show(); }
   $('play').textContent = '❚❚ Pause';
-  timer = setInterval(() => { if (step >= cur.l.steps.length - 1) return stop(); go(1); }, 2400);
+  timer = setInterval(() => { if (step >= cur.l.steps.length - 1) return stop(); go(1); }, cur.l.speed || 2400);
 }
 
 $('prev').onclick = () => { stop(); go(-1); };

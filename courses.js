@@ -12,7 +12,7 @@
     id,            // unique across all courses; used in the link, e.g. #bubble-sort
     title, minutes, summary,
     learn: [ { text, at } ],   // "You'll learn" list; ticked when the learner reaches step number `at`
-    visual,        // which animation to use: 'bars', 'cells', 'stack' or 'flow'
+    visual,        // which animation to use: 'bars', 'cells', 'stack', 'flow' or 'doodle' (ink-doodle scene)
     page,          // OR instead of visual + steps: an HTML file shown as the whole lesson, e.g. 'robot-analogy.html'
     level,         // optional badge, e.g. 'Beginner'
     steps: [ { title, short, text, idea, stats, data } ]
@@ -37,6 +37,21 @@
 window.PAGES = [
   // e.g. { id: 'my-page', title: 'My page', src: 'my-page.html' }
 ];
+
+/*
+  doodleJourney: for the 'doodle' visual. Write each step with add:[pieces] (and remove:[...]);
+  it works out which pieces are on screen at every step, so the picture builds up like a movie.
+  Pieces: frame jvm books tools beans m1 m2 m3 road pb lk db crew door cust heap note obj queue logs gc bad good
+  data: { box: spot, slip: spot, open: true (door), note }   spots: cust desk ctrl rule repo db q logs
+  lesson.speed: milliseconds per step when Play is on (default 2400).
+*/
+function doodleJourney(steps) {
+  let on = [];
+  return steps.map(s => {
+    on = on.filter(x => !(s.remove || []).includes(x)).concat((s.add || []).filter(x => !on.includes(x)));
+    return { ...s, data: { ...(s.data || {}), show: [...on], focus: s.focus || [] } };
+  });
+}
 
 window.COURSES = [
   {
@@ -160,7 +175,44 @@ window.COURSES = [
             id: 'spring-boot-robot',
             title: 'Spring Boot as a robot',
             minutes: 8,
-            summary: 'A running service pictured as a robot factory: machines are beans, workers are threads, the godown is the heap.',
+            level: 'Beginner',
+            speed: 3400,
+            summary: 'Watch a running service come to life as an ink-doodle robot, one piece per step: switch on, build the machines, open the door, then follow one request all the way through.',
+            learn: [
+              { text: 'What happens when the service switches on', at: 5 },
+              { text: 'Beans are machines, threads are workers', at: 10 },
+              { text: 'Where an object lives: heap vs notepad', at: 12 },
+              { text: 'How one request travels and gets audited', at: 16 },
+              { text: 'The golden rule for request data', at: 19 }
+            ],
+            visual: 'doodle',
+            steps: doodleJourney([
+              { title: 'Meet the robot', short: 'Robot', add: ['frame'], text: 'Picture **order-service** as a robot in a factory. Right now it is switched off: just an empty shell. Press **Play** and watch it come to life, one piece at a time.', data: { note: 'An empty robot, switched off' } },
+              { title: 'Switch on (F5)', short: 'Switch on', add: ['jvm'], focus: ['jvm'], text: 'You press F5. The **JVM** wakes up first. It is the voice that reads the code and runs everything else.', data: { note: 'The JVM wakes up' } },
+              { title: 'Read the books', short: 'Books', add: ['books'], focus: ['books'], text: 'The JVM reads two books: the **code book** (your Java steps) and the **config book** (`application-local.properties`: port, URLs, secrets). Config is read **once**, at switch-on.', data: { note: 'Code book + config book' } },
+              { title: 'Open the toolbox', short: 'Toolbox', add: ['tools'], focus: ['tools'], text: 'The **toolbox** holds the Gradle libraries (Spring, Tomcat, Mongo driver). One shared box of tools for the whole robot.', data: { note: 'Gradle tools' } },
+              { title: 'Build the machines', short: 'Beans', add: ['beans', 'm1', 'm2', 'm3'], focus: ['m1', 'm2', 'm3'], idea: 'A bean is built once and shared by every worker.', text: 'The Spring factory builds the **machines** (beans): `Controller`, `RuleService`, `Repository`. Each does one job, and they are wired together.', data: { note: 'Factory builds beans' } },
+              { title: 'Go out on the road', short: 'VPN', add: ['road'], focus: ['road'], text: 'To reach anything outside, the robot needs the **VPN road**. Without it there is no phonebook and no locker.', data: { note: 'VPN connected' } },
+              { title: 'Look up the phonebook', short: 'Phonebook', add: ['pb'], focus: ['pb'], text: 'Over the road, it asks the **phonebook** (Service history / DNS) for the addresses of the services it will call.', data: { note: 'Addresses found' } },
+              { title: 'Open the locker', short: 'Vault', add: ['lk'], focus: ['lk'], text: 'Passwords never live in the code. The robot fetches them from the **locker** (Vault).', data: { note: 'Secrets from Vault' } },
+              { title: 'Connect the database', short: 'DB', add: ['db'], focus: ['db'], text: 'With the password, it connects to **Mongo DB** (dev `:27017`), where orders are stored.', data: { note: 'Mongo connected' } },
+              { title: 'Hire the crew', short: 'Threads', add: ['crew'], focus: ['crew'], idea: 'Machines are few and shared. Workers are many.', text: 'Tomcat starts the **crew**: threads `exec-1 … exec-10`. Each worker can run the machines, many at once.', data: { note: 'Threads ready' } },
+              { title: 'Open the door', short: 'Port 8090', focus: ['door'], add: ['door'], text: 'Port **8090** opens. The robot is up and waiting for customers.', data: { open: true, note: 'Listening on :8090' } },
+              { title: 'A request walks in', short: 'Request', add: ['cust', 'heap', 'note', 'obj'], focus: ['note', 'obj'], idea: 'The box lives in the godown. The worker keeps only its address.', text: 'A customer sends a request. A worker makes a **new box** (object). The box lives in the **heap** (common godown); the worker writes its **address** on its own **notepad** (stack).', data: { open: true, box: 'desk', note: 'new box, address on my notepad' } },
+              { title: 'Through the Controller', short: 'Controller', focus: ['m1'], text: 'The worker carries the box to the **Controller**, which checks the request and passes it on.', data: { open: true, box: 'ctrl', note: 'Controller' } },
+              { title: 'Through the RuleService', short: 'Rules', focus: ['m2'], text: 'The **RuleService** applies the business rules to the box.', data: { open: true, box: 'rule', note: 'RuleService' } },
+              { title: 'Save via Repository', short: 'Save', focus: ['m3', 'db'], text: 'The **Repository** takes the box over the road and saves it in **Mongo DB**.', data: { open: true, box: 'db', note: 'Saved in Mongo' } },
+              { title: 'Drop an audit slip', short: 'Audit', add: ['queue', 'logs'], focus: ['queue', 'logs'], text: 'An inspector drops an **audit slip** in the **waiting line** (queue). An audit worker picks it up later and writes it in the **record book** (logs), so the customer does not wait.', data: { open: true, box: 'rule', slip: 'logs', note: 'Slip → queue → record book' } },
+              { title: 'Answer goes back', short: 'Reply', text: 'The answer travels back through the door to the customer. The worker is free for the next request.', data: { open: true, box: 'cust', note: 'Response sent' } },
+              { title: 'The janitor sweeps', short: 'GC', add: ['gc'], remove: ['obj'], focus: ['gc', 'heap'], text: 'No notepad points to that box any more, so the **GC janitor** sweeps it out of the godown.', data: { open: true, note: 'Unused box removed' } },
+              { title: 'The golden rule', short: 'Rule', add: ['bad', 'good'], focus: ['m2', 'note'], idea: 'Machines hold fixed things. Request data stays on the notepad.', text: '✗ Never keep request data in a **bean field**: every worker shares that machine, so one user’s data can leak into another’s.\n\n✓ Keep it in **local variables**, on the worker’s own notepad. One factory, shared machines, many workers, each with a private notepad.', data: { open: true, note: 'Local variables, not bean fields' } }
+            ])
+          },
+          {
+            id: 'robot-one-page',
+            title: 'The whole picture (one page)',
+            minutes: 3,
+            summary: 'The original one-page ink doodle with every part labelled.',
             page: 'robot-analogy.html'
           }
         ]
