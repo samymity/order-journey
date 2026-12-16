@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot analogy ink doodle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#17181b);--grid:light-dark(#e6ecef,#24272c);--ink:light-dark(#1c1c1c,#ecebe6);--red:light-dark(#b3261e,#ff8a80);--blue:light-dark(#2f6fd6,#8ab4ff);--green:light-dark(#2e7d32,#8bd48f);--hl:light-dark(#ffe86b,#6b5b00);--card:light-dark(#ffffff,#1f2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:18px/1.45 "Patrick Hand",system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:Caveat,cursive;line-height:1.05;margin:0}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+mark{background:var(--hl);color:inherit;padding:0 4px}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.box{border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:var(--card);padding:16px 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:10px}
+.top h1{font-size:clamp(36px,6vw,56px)}
+.tag{font-family:Caveat,cursive;font-size:22px;color:var(--red);border:2px solid var(--red);border-radius:40px 10px 40px 10px/10px 40px 10px 40px;padding:4px 14px;transform:rotate(-1.5deg)}
+.hero{padding:8px}
+.hero svg{width:100%;height:auto;display:block;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:8px 8px 4px}
+.now{font-family:Caveat,cursive;font-size:clamp(22px,3.4vw,30px);font-weight:700;margin:0;flex:1 1 320px}
+.now b{color:var(--red);margin-right:8px}
+.ctl{display:flex;gap:10px}
+.ctl button{font:inherit;font-size:18px;color:inherit;background:var(--card);border:2.5px solid var(--ink);border-radius:30px 8px 30px 8px/8px 30px 8px 30px;min-height:44px;padding:4px 16px;cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fade{transition:opacity .5s}
+.cap{text-align:center;margin:10px 0 0;font-size:19px}
+</style>
+<div class="top">
+  <h1>My Spring Boot robot 🤖 in one picture</h1>
+  <span class="tag">order-service, running on port 8090</span>
+</div>
+
+<div class="box hero">
+<div class="bar">
+  <p class="now" id="now"><b>1</b>Switch on (F5)</p>
+  <div class="ctl"><button id="play" type="button">⏸ Pause</button><button id="again" type="button">↺ Restart</button></div>
+</div>
+<svg viewBox="0 0 1000 600" role="img" aria-label="Animated ink doodle of the service as a robot factory">
+  <defs>
+    <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <symbol id="man" viewBox="-20 -10 40 90" overflow="visible">
+      <circle cx="0" cy="6" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M-4 5h1M3 5h1M-4 10q4 3 8 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M0 16v34M0 24l-14 14M0 24l14 10M0 50l-12 24M0 50l12 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="crate" viewBox="0 0 24 20" overflow="visible">
+      <rect x="0" y="0" width="24" height="20" fill="var(--card)" stroke="currentColor" stroke-width="2"/>
+      <path d="M0 6h24M8 0v6M16 0v6" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="currentColor" stroke-width="2"/></marker>
+  </defs>
+
+  <g filter="url(#ink)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="Patrick Hand, sans-serif">
+
+    <rect x="95" y="20" width="740" height="560" rx="14" stroke-width="3"/>
+    <text x="465" y="50" text-anchor="middle" fill="currentColor" stroke="none" font-family="Caveat" font-size="28" font-weight="700">Spring factory (container) = the robot</text>
+
+    <g id="tools" class="fade">
+      <rect x="125" y="75" width="130" height="62"/>
+      <path d="M165 75v-12h50v12M125 98h130"/>
+      <text x="190" y="125" text-anchor="middle" fill="currentColor" stroke="none" font-size="17">🧰 Gradle tools</text>
+      <text x="190" y="158" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="15">Spring · Tomcat · Mongo</text>
+    </g>
+
+    <g id="books" class="fade">
+      <path d="M290 80h70v60h-70zM297 80v60"/>
+      <text x="330" y="115" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">📜 code</text>
+      <path d="M375 80h70v60h-70zM382 80v60" stroke="var(--red)"/>
+      <text x="414" y="115" text-anchor="middle" fill="var(--red)" stroke="none" font-size="16">⚙️ config</text>
+      <text x="368" y="158" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">read once at switch-on</text>
+    </g>
+
+    <g id="jvm" class="fade">
+      <ellipse cx="560" cy="108" rx="80" ry="34"/>
+      <text x="560" y="114" text-anchor="middle" fill="currentColor" stroke="none" font-size="17">🗣️ JVM runs it all</text>
+    </g>
+
+    <g id="rec">
+      <path d="M690 78h110v62h-110zM745 78v62"/>
+      <path id="recline" d="M700 95h36M700 108h30M700 121h34" stroke="var(--red)" stroke-width="2" opacity="0"/>
+      <text x="745" y="160" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">📒 record book (logs)</text>
+    </g>
+
+    <rect id="door" x="95" y="250" width="16" height="110" fill="var(--card)" stroke-width="3"/>
+    <text x="103" y="380" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">door :8090</text>
+    <use id="cust" href="#man" x="20" y="262" width="40" height="90" color="var(--blue)"/>
+    <text id="custlbl" x="40" y="240" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="16">request</text>
+
+    <g id="crew" class="fade">
+      <use href="#man" x="140" y="250" width="40" height="90"/>
+      <use href="#man" x="190" y="262" width="34" height="78" opacity=".6"/>
+      <use href="#man" x="228" y="262" width="34" height="78" opacity=".6"/>
+      <text x="200" y="365" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">👷 crew = threads</text>
+      <text x="200" y="384" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="14">exec-1 … exec-10</text>
+      <rect x="128" y="200" width="54" height="38" stroke="var(--green)"/>
+      <path d="M134 212h40M134 222h34" stroke="var(--green)" stroke-width="1.5"/>
+      <text x="155" y="192" text-anchor="middle" fill="var(--green)" stroke="none" font-size="14">📝 own notepad (stack)</text>
+    </g>
+
+    <text x="540" y="230" text-anchor="middle" fill="currentColor" stroke="none" font-family="Caveat" font-size="24" font-weight="700">🏭 machines = beans (built once, shared)</text>
+    <g id="m1" class="fade">
+      <rect x="290" y="250" width="140" height="80"/>
+      <g class="gear" style="transform-origin:312px 272px"><circle cx="312" cy="272" r="10"/><path d="M312 258v-4M312 286v4M298 272h-4M326 272h4"/></g>
+      <text x="370" y="296" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">Controller</text>
+    </g>
+    <g id="m2" class="fade">
+      <rect x="470" y="250" width="140" height="80"/>
+      <g class="gear" style="transform-origin:492px 272px"><circle cx="492" cy="272" r="10"/><path d="M492 258v-4M492 286v4M478 272h-4M506 272h4"/></g>
+      <text x="550" y="296" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">RuleService</text>
+    </g>
+    <g id="m3" class="fade">
+      <rect x="650" y="250" width="140" height="80"/>
+      <g class="gear" style="transform-origin:672px 272px"><circle cx="672" cy="272" r="10"/><path d="M672 258v-4M672 286v4M658 272h-4M686 272h4"/></g>
+      <text x="730" y="296" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">Repository</text>
+    </g>
+    <path d="M262 290h26M432 290h36M612 290h36" marker-end="url(#arr)"/>
+
+    <circle cx="550" cy="372" r="14" stroke="var(--red)"/><path d="M560 382l12 12" stroke="var(--red)" stroke-width="3"/>
+    <text x="440" y="378" text-anchor="middle" fill="var(--red)" stroke="none" font-size="15">👀 audit inspector</text>
+    <g color="var(--red)" opacity=".55">
+      <use href="#crate" x="590" y="380" width="18" height="15"/>
+      <use href="#crate" x="615" y="380" width="18" height="15"/>
+      <use href="#crate" x="640" y="380" width="18" height="15"/>
+    </g>
+    <path d="M688 388h44" marker-end="url(#arr)" stroke="var(--red)"/>
+    <text x="640" y="418" text-anchor="middle" fill="var(--red)" stroke="none" font-size="15">⏳ audit line (queue)</text>
+    <use id="auditman" href="#man" x="740" y="350" width="34" height="78" color="var(--red)"/>
+    <text x="760" y="445" text-anchor="middle" fill="var(--red)" stroke="none" font-size="14">audit crew</text>
+
+    <rect x="125" y="470" width="600" height="86" stroke-width="3"/>
+    <path d="M125 513h600"/>
+    <use href="#crate" x="140" y="484" width="26" height="22"/>
+    <use href="#crate" x="212" y="484" width="26" height="22"/>
+    <use href="#crate" x="176" y="524" width="26" height="22"/>
+    <use id="g1" class="fade" href="#crate" x="600" y="524" width="26" height="22" opacity=".45"/>
+    <use id="g2" class="fade" href="#crate" x="636" y="524" width="26" height="22" opacity=".45"/>
+    <use id="g3" class="fade" href="#crate" x="672" y="524" width="26" height="22" opacity=".45"/>
+    <text x="425" y="502" text-anchor="middle" fill="currentColor" stroke="none" font-family="Caveat" font-size="26" font-weight="700">🏬 heap = common godown</text>
+    <text x="425" y="540" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">📦 every object (dabba) lives here, beans too</text>
+
+    <g id="jan">
+      <use href="#man" x="750" y="470" width="34" height="78"/>
+      <path id="broom" d="M778 492l30 50M800 538l18 8l-10 -16" stroke-width="2" style="transform-origin:778px 492px"/>
+    </g>
+    <text x="785" y="572" text-anchor="middle" fill="currentColor" stroke="none" font-size="14">🧹 GC janitor</text>
+
+    <path id="road" d="M840 300h150" stroke-dasharray="10 8" stroke-width="3" stroke="var(--blue)"/>
+    <text x="915" y="290" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="15">🛣️ VPN road</text>
+    <g id="pb" class="fade">
+      <rect x="860" y="110" width="110" height="60" stroke="var(--blue)"/>
+      <text x="915" y="138" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="15">📞 phonebook</text>
+      <text x="915" y="158" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="13">Service history / DNS</text>
+    </g>
+    <g id="lk" class="fade">
+      <rect x="860" y="190" width="110" height="60" stroke="var(--blue)"/>
+      <circle cx="915" cy="210" r="7" stroke="var(--blue)"/><path d="M915 217v10" stroke="var(--blue)"/>
+      <text x="915" y="244" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="13">🔐 locker: Vault</text>
+    </g>
+    <g id="db">
+      <rect x="860" y="340" width="110" height="60" stroke="var(--blue)"/>
+      <text x="915" y="368" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="15">🗄️ Mongo DB</text>
+      <text x="915" y="388" text-anchor="middle" fill="var(--blue)" stroke="none" font-size="13">dev :27017</text>
+    </g>
+    <path d="M792 300h46M915 300v-48M915 300v38" stroke="var(--blue)"/>
+
+    <use id="box" href="#crate" x="0" y="0" width="24" height="20" color="var(--red)" opacity="0"/>
+    <use id="slip" href="#crate" x="0" y="0" width="18" height="15" color="var(--red)" opacity="0"/>
+    <circle id="spark" cx="0" cy="0" r="16" stroke="var(--hl)" stroke-width="6" opacity="0"/>
+  </g>
+</svg>
+<p class="cap">One factory, one set of books, one toolbox, shared machines. <mark>Many workers, each with their own notepad.</mark></p>
+</div>
+
+<style>
+.sec{margin-top:40px}
+.sec h2{font-size:clamp(32px,5vw,44px);margin-bottom:14px}
+.sec h2 b{color:var(--blue);font-weight:700;margin-right:10px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:6px;border-radius:12px;transition:background .3s}
+.steps li.on{background:var(--hl)}
+.steps .n{font-family:Caveat,cursive;font-size:34px;font-weight:700;color:var(--red);text-align:center;border:2.5px solid var(--red);border-radius:50%;width:52px;height:52px;line-height:46px}
+.steps p{margin:4px 0 0}
+</style>
+<section class="sec">
+  <h2><b>01</b>Switch on, then one request's trip</h2>
+  <div class="box"><ol class="steps" id="steps"></ol></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.grid h3{font-size:28px;margin:4px 0 6px}
+.grid p{margin:0 0 8px}
+.grid small{color:var(--blue);font-size:15px}
+.grid .box:nth-child(3n+2){transform:rotate(.6deg)}.grid .box:nth-child(3n){transform:rotate(-.5deg)}
+</style>
+<section class="sec">
+  <h2><b>02</b>Who's who in the robot</h2>
+  <div class="grid" id="parts"></div>
+</section>
+
+<style>
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.rule .bad{border-color:var(--red)}.rule .good{border-color:var(--green)}
+.rule h3{font-size:30px}.bad h3{color:var(--red)}.good h3{color:var(--green)}
+pre{background:light-dark(#f3f1ea,#141518);padding:12px;border-radius:8px;margin:10px 0 0}
+</style>
+<section class="sec">
+  <h2><b>03</b>The golden rule</h2>
+  <div class="rule">
+    <div class="box bad"><h3>✗ Box on the machine</h3>
+      <p>Request data in a bean <b>field</b>: every worker writes to the same spot, and one user's token can leak into another user's audit record.</p>
+<pre><code>@Service class RuleService {
+  private TradeRequest current; // shared by all!
+}</code></pre></div>
+    <div class="box good"><h3>✓ Box on your own notepad</h3>
+      <p>Request data in <b>local variables</b>: only this worker holds the box's address, so the request stays private.</p>
+<pre><code>Result check(TradeRequest req) {
+  TradeRequest current = req; // my notepad
+  return new Result();        // my new box
+}</code></pre></div>
+  </div>
+  <p class="cap" style="margin-top:18px">Machines hold only fixed things (other machines, config). <mark>Request boxes stay on the worker's notepad.</mark></p>
+</section>
+
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const parts=[
+ ["🧰","Toolbox","Gradle libraries fetched from Artifactory. One shared box of tools.","build.gradle"],
+ ["📜","Code book","Your Java code: the steps every worker follows.","src/"],
+ ["⚙️","Config book","Settings read once at switch-on: port, URLs, secrets.","application-local.properties"],
+ ["🗣️","JVM","Reads the code, runs it, and hires the crew.","jdk-25"],
+ ["🏗️","Factory","Builds the machines, wires them together, keeps them.","Spring Container"],
+ ["🏭","Machines","Beans. Built once, shared by every worker, one job each.","@Service · @RestController · @Bean"],
+ ["👷","Crew","Threads. Workers who run the machines, many at once.","http-nio-8090-exec-*"],
+ ["📦","Box (dabba)","Object. Data made from a class (the blueprint).","new TradeRequest()"],
+ ["📝","Notepad","Stack. Each worker's private list of local variables and box addresses.","local variables"],
+ ["🏬","Godown","Heap. The common warehouse where every box lives.","-Xmx"],
+ ["⏳","Waiting line","Queue. Jobs no worker has picked up yet.","AuditAsyncConfig"],
+ ["🧹","Janitor","Garbage Collector. Removes boxes nobody points to.","Finalizer · Cleaner"],
+ ["📒","Record book","Logs and the audit trail: who asked for what.","AuditLoggingAspect"],
+ ["🛣️","Road","The VPN. Without it, no phonebook, no locker.","VPN"]
+];
+$('parts').innerHTML=parts.map(([i,t,d,c])=>`<div class="box"><h3>${i} ${t}</h3><p>${d}</p><small><code>${c}</code></small></div>`).join('');
+
+const steps=[
+ ["Switch on (F5)","The JVM wakes up and reads the code book and config book."],
+ ["Build the machines","The factory takes tools from the toolbox, builds the beans and wires them."],
+ ["Go out on the road","Over the VPN, the robot finds Service history (phonebook) and gets its password from Vault (locker)."],
+ ["Hire the crew, open the door","Threads start and port 8090 opens. The robot waits for customers."],
+ ["A request walks in","A front-desk worker makes a new box, keeps its address on its own notepad, and carries it through Controller, RuleService and Repository."],
+ ["Audit slip","The inspector drops a slip in the audit line, and the audit crew writes it in the record book."],
+ ["Clean up","The answer goes back. Boxes nobody needs get swept from the godown by the janitor."]
+];
+$('steps').innerHTML=steps.map(([t,d],k)=>`<li><span class="n">${k+1}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('');
+const lis=[...document.querySelectorAll('#steps li')];
+
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const along=(pts,t)=>{const n=pts.length-1,s=Math.min(n-1e-9,t*n),i=Math.floor(s),f=ease(s-i);return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]};
+const put=(el,x,y,w,h)=>{el.setAttribute('x',x-w/2);el.setAttribute('y',y-h/2)};
+const op=(id,v)=>$(id).setAttribute('opacity',v);
+const spark=(x,y,t)=>{const s=$('spark');s.setAttribute('cx',x);s.setAttribute('cy',y);s.setAttribute('r',14+t*22);s.setAttribute('opacity',(1-t)*.9)};
+const gears=[...document.querySelectorAll('.gear')];
+const spin=(k,t)=>{gears[k].style.transform=`rotate(${t*360}deg)`};
+
+const reset=()=>{
+  ['tools','books','jvm','m1','m2','m3','crew','pb','lk'].forEach(id=>op(id,.15));
+  ['g1','g2','g3'].forEach(id=>op(id,.45));
+  op('box',0);op('slip',0);op('spark',0);op('recline',0);
+  $('cust').setAttribute('x',-60);op('cust',0);op('custlbl',0);
+  $('door').setAttribute('height',110);
+  gears.forEach(g=>g.style.transform='');
+};
+
+const phases=[
+ [2600,t=>{op('jvm',t<.3?.15:1);op('books',t<.55?.15:1);if(t>.3&&t<.7)spark(560,108,(t-.3)/.4);if(t>.6)spark(368,110,(t-.6)/.4)}],
+ [3000,t=>{op('tools',1);op('m1',t>.2?1:.15);op('m2',t>.45?1:.15);op('m3',t>.7?1:.15);spin(0,t);spin(1,t);spin(2,t);if(t>.15)spark([370,550,730][Math.min(2,Math.floor((t-.15)/.28))],290,((t-.15)%.28)/.28)}],
+ [3000,t=>{$('road').setAttribute('stroke-dashoffset',-t*90);op('pb',t>.25?1:.15);op('lk',t>.6?1:.15);if(t>.2&&t<.55)spark(915,140,(t-.2)/.35);if(t>.6)spark(915,220,(t-.6)/.4)}],
+ [2400,t=>{op('crew',t>.2?1:.15);$('door').setAttribute('height',110-ease(Math.min(1,t*1.4))*80);if(t>.5)spark(103,290,(t-.5)/.5)}],
+ [6000,t=>{
+   op('cust',1);op('custlbl',1);$('cust').setAttribute('x',-60+ease(Math.min(1,t*4))*80);
+   op('box',t>.2?1:0);
+   const [x,y]=along([[110,300],[160,300],[370,300],[550,300],[730,300],[850,300],[915,345]],Math.max(0,(t-.2)/.8));
+   put($('box'),x,y,24,20);
+   spin(0,t*3);spin(1,t*3);spin(2,t*3);
+ }],
+ [4200,t=>{
+   op('slip',1);
+   const [x,y]=along([[550,340],[600,388],[680,388],[757,380],[757,330],[745,115]],t);
+   put($('slip'),x,y,18,15);
+   const [bx,by]=along([[915,345],[730,300],[550,300]],Math.min(1,t*1.5));put($('box'),bx,by,24,20);
+   if(t>.85){op('recline',1);spark(745,110,(t-.85)/.15)}
+ }],
+ [4200,t=>{
+   op('slip',0);
+   const [x,y]=along([[550,300],[370,300],[160,300],[110,300],[60,300]],Math.min(1,t*1.6));put($('box'),x,y,24,20);
+   if(t>.55){op('box',0);$('cust').setAttribute('x',20-ease(Math.min(1,(t-.55)*3))*80)}
+   $('broom').style.transform=`rotate(${Math.sin(t*30)*12}deg)`;
+   op('g1',t>.45?0:.45);op('g2',t>.6?0:.45);op('g3',t>.75?0:.45);
+   if(t>.4&&t<.9)spark(650,535,((t-.4)%.25)/.25);
+ }],
+ [1600,()=>{op('spark',0)}]
+];
+
+let k=0,t0=null,paused=false,el=0;
+const show=i=>{const j=Math.min(i,steps.length-1);$('now').innerHTML=`<b>${j+1}</b>${steps[j][0]}`;lis.forEach((li,n)=>li.classList.toggle('on',n===j))};
+const tick=now=>{
+  if(paused){t0=null;return}
+  if(t0===null)t0=now-el;
+  el=now-t0;
+  const [d,f]=phases[k];
+  const t=Math.min(1,el/d);
+  f(t);
+  if(t>=1){k++;el=0;t0=now;op('spark',0);if(k>=phases.length){k=0;reset()}show(k)}
+  requestAnimationFrame(tick);
+};
+const btn=$('play');
+const setPaused=p=>{paused=p;btn.textContent=p?'▶ Play':'⏸ Pause';if(!p)requestAnimationFrame(tick)};
+btn.addEventListener('click',()=>setPaused(!paused));
+$('again').addEventListener('click',()=>{k=0;el=0;t0=null;reset();show(0);if(paused)setPaused(false)});
+
+reset();show(0);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+  ['tools','books','jvm','m1','m2','m3','crew','pb','lk'].forEach(id=>op(id,1));paused=true;btn.textContent='▶ Play';
+}else requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

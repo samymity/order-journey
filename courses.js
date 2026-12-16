@@ -1,0 +1,170 @@
+/*
+  COURSE DATA
+  ===========
+  This is the only file you need to edit to add courses, modules or lessons.
+  The layout (index.html) reads window.COURSES and builds everything from it.
+
+  Shape:
+  COURSES = [ course, course, ... ]
+  course  = { id, title, tagline, modules: [ module, ... ] }
+  module  = { title, color, lessons: [ lesson, ... ] }
+  lesson  = {
+    id,            // unique across all courses; used in the link, e.g. #bubble-sort
+    title, minutes, summary,
+    learn: [ { text, at } ],   // "You'll learn" list; ticked when the learner reaches step number `at`
+    visual,        // which animation to use: 'bars', 'cells', 'stack' or 'flow'
+    page,          // OR instead of visual + steps: an HTML file shown as the whole lesson, e.g. 'robot-analogy.html'
+    level,         // optional badge, e.g. 'Beginner'
+    steps: [ { title, short, text, idea, stats, data } ]
+                   // short: label in the step timeline (optional)
+                   // idea: optional 'Key idea' box; stats: optional [['Label','value'], ...] chips on the stage
+                   // data: what the visual draws
+  }
+
+  In `text` you can write **bold** and `code`. Separate paragraphs with a blank line (\n\n).
+
+  What `data` means for each visual:
+  bars  : { items:[numbers], compare:[i,j], swapped:[i,j], done:[i...], note }
+  cells : { items:[values], lo, hi, mid, found, out:[i...], note }
+  stack : { items:[labels, bottom first], top:true (highlight top), note }
+  flow  : { nodes:[labels], active:i, done:[i...], packet:'label', note }
+*/
+/*
+  EXTRA TABS
+  Any standalone HTML page in this folder can be its own tab in the top bar.
+  Add { id, title, src } below; the id is the link, e.g. #robot-analogy.
+*/
+window.PAGES = [
+  // e.g. { id: 'my-page', title: 'My page', src: 'my-page.html' }
+];
+
+window.COURSES = [
+  {
+    id: 'algorithms',
+    title: 'Algorithms, step by step',
+    tagline: 'Sample course',
+    modules: [
+      {
+        title: 'Searching and sorting',
+        color: '#c7b8f0',
+        lessons: [
+          {
+            id: 'bubble-sort',
+            title: 'Bubble sort',
+            minutes: 5,
+            level: 'Beginner',
+            summary: 'Walk through a list, swap neighbours that are out of order, and repeat. The biggest values sink to the end one pass at a time.',
+            learn: [
+              { text: 'How two neighbours are compared', at: 2 },
+              { text: 'When a swap happens', at: 3 },
+              { text: 'Why the largest value settles first', at: 6 },
+              { text: 'How many passes a list needs', at: 9 }
+            ],
+            visual: 'bars',
+            steps: [
+              { title: 'An unsorted list', text: 'We start with four numbers in a random order. Our goal is to put them smallest to largest using only one move: **swap two neighbours**.', data: { items: [4, 2, 5, 1], note: 'Start: 4, 2, 5, 1' } },
+              { title: 'Compare the first pair', text: 'Look at positions 0 and 1. Is the left value bigger than the right one?', data: { items: [4, 2, 5, 1], compare: [0, 1], note: '4 > 2, so they are out of order' } },
+              { title: 'Swap them', text: 'Because 4 is bigger than 2, the two trade places. The bigger value moves one step to the right.', data: { items: [2, 4, 5, 1], swapped: [0, 1], note: 'Swapped 4 and 2' } },
+              { title: 'Move one step right', text: 'Now compare positions 1 and 2. Here 4 is smaller than 5, so they are already in order and nothing moves.', data: { items: [2, 4, 5, 1], compare: [1, 2], note: '4 < 5, no swap' } },
+              { title: 'Compare the last pair', text: '5 sits next to 1. That pair is out of order.', data: { items: [2, 4, 5, 1], compare: [2, 3], note: '5 > 1, so they are out of order' } },
+              { title: 'The largest value lands', idea: 'After pass k, the last k items are final.', stats: [['Passes', '1'], ['Swaps', '2']], text: 'After the swap, 5 is at the end. One full pass always carries the largest remaining value to its final place, so we never have to look at it again.', data: { items: [2, 4, 1, 5], swapped: [2, 3], done: [3], note: 'Pass 1 done: 5 is in place' } },
+              { title: 'Second pass', text: 'Repeat from the start, but stop before the finished part. 2 and 4 are fine; 4 and 1 swap, so 4 settles next.', data: { items: [2, 1, 4, 5], swapped: [1, 2], done: [2, 3], note: 'Pass 2 done: 4 is in place' } },
+              { title: 'Third pass', text: 'Only one pair is left to check: 2 and 1. They swap, and the whole list is sorted.', data: { items: [1, 2, 4, 5], swapped: [0, 1], done: [0, 1, 2, 3], note: 'Pass 3 done: sorted' } },
+              { title: 'What it costs', text: 'A list of **n** items needs up to **n − 1** passes, and each pass compares neighbours. That is about n² comparisons, which is fine for small lists and slow for big ones.', data: { items: [1, 2, 4, 5], done: [0, 1, 2, 3], note: '4 items, 3 passes' } }
+            ]
+          },
+          {
+            id: 'binary-search',
+            title: 'Binary search',
+            minutes: 4,
+            level: 'Beginner',
+            summary: 'In a sorted list you can find a value by checking the middle and throwing away the half that cannot hold it.',
+            learn: [
+              { text: 'Why the list must be sorted', at: 1 },
+              { text: 'How the middle is chosen', at: 3 },
+              { text: 'How half the list is ruled out each time', at: 4 },
+              { text: 'Why it needs so few checks', at: 8 }
+            ],
+            visual: 'cells',
+            steps: [
+              { title: 'A sorted list', text: 'Nine numbers in order. We want to find **26**. Because the list is sorted, every value to the left of a cell is smaller and every value to the right is bigger.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], note: 'Looking for 26' } },
+              { title: 'Mark the search range', text: '`lo` points at the first cell and `hi` at the last. The answer, if it exists, is somewhere between them.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], lo: 0, hi: 8, note: 'Range: positions 0 to 8' } },
+              { title: 'Check the middle', text: 'The middle of 0 and 8 is position 4, which holds 21.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], lo: 0, hi: 8, mid: 4, note: 'mid = (0 + 8) / 2 = 4' } },
+              { title: 'Too small', text: '21 is less than 26. Since the list is sorted, everything at or left of position 4 is also too small.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], lo: 0, hi: 8, mid: 4, note: '21 < 26, look right' } },
+              { title: 'Drop the left half', idea: 'One comparison rules out half the list.', stats: [['Checks', '1'], ['Left to search', '4']], text: 'Move `lo` to position 5. Five cells were ruled out with one comparison.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], lo: 5, hi: 8, out: [0, 1, 2, 3, 4], note: 'Range: positions 5 to 8' } },
+              { title: 'Check the new middle', text: 'The middle of 5 and 8 is position 6, which holds 30. That is bigger than 26.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], lo: 5, hi: 8, mid: 6, out: [0, 1, 2, 3, 4], note: '30 > 26, look left' } },
+              { title: 'Drop the right half', text: 'Move `hi` to position 5. Only one cell is left.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], lo: 5, hi: 5, out: [0, 1, 2, 3, 4, 6, 7, 8], note: 'Range: position 5 only' } },
+              { title: 'Found it', text: 'Position 5 holds 26. Done.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], lo: 5, hi: 5, mid: 5, found: 5, out: [0, 1, 2, 3, 4, 6, 7, 8], note: 'Found 26 at position 5' } },
+              { title: 'Why it is fast', text: 'Each check halves the range, so 9 items took 3 checks. A million sorted items need only about **20**.', data: { items: [3, 8, 12, 17, 21, 26, 30, 35, 41], found: 5, out: [0, 1, 2, 3, 4, 6, 7, 8], note: '3 checks for 9 items' } }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Data structures',
+        color: '#f0b896',
+        lessons: [
+          {
+            id: 'stack',
+            title: 'The stack',
+            minutes: 4,
+            summary: 'A stack is a pile: you add to the top and take from the top. The last thing in is the first thing out.',
+            learn: [
+              { text: 'What push does', at: 2 },
+              { text: 'How to look at the top without removing it', at: 5 },
+              { text: 'What pop does', at: 6 },
+              { text: 'Where stacks show up in real software', at: 8 }
+            ],
+            visual: 'stack',
+            steps: [
+              { title: 'An empty stack', text: 'Think of a stack of plates. Right now there are none.', data: { items: [], note: 'Empty' } },
+              { title: 'Push A', text: '**push** puts a new item on top. A is the only item, so it is also the top.', data: { items: ['A'], top: true, note: 'push(A)' } },
+              { title: 'Push B', text: 'B goes on top of A. You can no longer reach A directly.', data: { items: ['A', 'B'], top: true, note: 'push(B)' } },
+              { title: 'Push C', text: 'C lands on top. The order in the pile is the order they arrived.', data: { items: ['A', 'B', 'C'], top: true, note: 'push(C)' } },
+              { title: 'Only the top is reachable', text: 'A stack never lets you pull from the middle. That rule is what makes it simple and fast.', data: { items: ['A', 'B', 'C'], note: '3 items' } },
+              { title: 'Peek', text: '**peek** tells you what is on top, here C, without changing the stack.', data: { items: ['A', 'B', 'C'], top: true, note: 'peek() → C' } },
+              { title: 'Pop', text: '**pop** removes the top item and gives it back. C was last in, so it is first out.', data: { items: ['A', 'B'], top: true, note: 'pop() → C' } },
+              { title: 'Pop again', text: 'Now B comes off. A is the top once more.', data: { items: ['A'], top: true, note: 'pop() → B' } },
+              { title: 'Stacks in the wild', text: 'The undo button keeps your actions on a stack, and so does the browser Back button. Programs also use a stack to remember which function to return to.', data: { items: ['A'], top: true, note: 'Last in, first out' } }
+            ]
+          },
+          {
+            id: 'queue',
+            title: 'The queue',
+            minutes: 3,
+            summary: 'A queue is a line: items join at the back and leave from the front, in the order they arrived.',
+            learn: [
+              { text: 'How items join the back', at: 2 },
+              { text: 'How items leave the front', at: 4 },
+              { text: 'How a queue differs from a stack', at: 6 }
+            ],
+            visual: 'flow',
+            steps: [
+              { title: 'A line of stations', text: 'This visual shows a route of stations. A packet moves along it one stop at a time; it fits any process with stages.', data: { nodes: ['Back', 'Waiting', 'Waiting', 'Front', 'Served'], note: 'An empty queue' } },
+              { title: 'Join the back', text: 'A new job, **J1**, joins at the back of the line.', data: { nodes: ['Back', 'Waiting', 'Waiting', 'Front', 'Served'], active: 0, packet: 'J1', note: 'enqueue(J1)' } },
+              { title: 'Move up', text: 'Nobody is ahead of J1, so it moves forward.', data: { nodes: ['Back', 'Waiting', 'Waiting', 'Front', 'Served'], active: 2, done: [0, 1], packet: 'J1', note: 'J1 moves up' } },
+              { title: 'Reach the front', text: 'J1 is now first in line.', data: { nodes: ['Back', 'Waiting', 'Waiting', 'Front', 'Served'], active: 3, done: [0, 1, 2], packet: 'J1', note: 'J1 is at the front' } },
+              { title: 'Leave the front', text: '**dequeue** takes the item at the front: J1 is served.', data: { nodes: ['Back', 'Waiting', 'Waiting', 'Front', 'Served'], active: 4, done: [0, 1, 2, 3], packet: 'J1', note: 'dequeue() → J1' } },
+              { title: 'First in, first out', text: 'A queue is fair: whoever arrived first leaves first. Printers, chat messages and web servers all use queues.', data: { nodes: ['Back', 'Waiting', 'Waiting', 'Front', 'Served'], done: [0, 1, 2, 3, 4], note: 'First in, first out' } },
+              { title: 'Queue or stack?', text: 'A stack serves the **newest** item first; a queue serves the **oldest**. Pick by asking who should go next.', data: { nodes: ['Back', 'Waiting', 'Waiting', 'Front', 'Served'], done: [0, 1, 2, 3, 4], note: 'Stack: newest first. Queue: oldest first.' } }
+            ]
+          }
+        ]
+      }
+,
+      {
+        title: 'Robot Analogy',
+        color: '#8fb3e0',
+        lessons: [
+          {
+            id: 'spring-boot-robot',
+            title: 'Spring Boot as a robot',
+            minutes: 8,
+            summary: 'A running service pictured as a robot factory: machines are beans, workers are threads, the godown is the heap.',
+            page: 'robot-analogy.html'
+          }
+        ]
+      }
+    ]
+  }
+];
