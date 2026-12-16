@@ -36,6 +36,22 @@ b{font-weight:800}
 .pv{height:calc(100% - 58px)}
 .pv iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
 [hidden]{display:none!important}
+.set{height:calc(100% - 58px);overflow:auto;padding:22px}
+.set .wrap{max-width:760px;margin:0 auto;display:grid;gap:16px}
+.set .card{padding:20px 22px}
+.set h1{margin:0 0 4px;font-size:22px}
+.set h3{margin:0 0 8px;font-size:15px}
+.set p{margin:6px 0}
+.set .mute{color:var(--mute);font-size:12.5px}
+.set .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.set .link{flex:1 1 260px;padding:9px 12px;border:1.5px solid var(--rule);border-radius:9px;background:var(--bg);font:inherit;font-size:13px}
+.set .ok{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#3d6b2f}
+.set .how{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.set .how li{border:1.5px solid var(--rule);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.set .how li.me{border-color:var(--sage2);background:var(--sage);box-shadow:0 2px 0 var(--sage2)}
+.set .how b{display:block;margin-bottom:2px}
+.set .tag{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--sage2);margin-left:6px;white-space:nowrap}
+
 .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);white-space:nowrap}
 .track{width:110px;height:7px;border-radius:4px;background:var(--rule);overflow:hidden}
 .track i{display:block;height:100%;background:var(--sage2);transition:width .4s}
@@ -198,7 +214,58 @@ main.pg .lpage{display:block}
     <div class="card lpage" id="lpage"><iframe id="lframe" title="Lesson page"></iframe></div>
   </main>
 </div>
+<div class="set" id="settings" hidden><div class="wrap">
+  <section class="card"><h1>Settings</h1><p class="mute">Install this course player as an app on your laptop, phone or tablet. It opens in its own window and works offline once loaded.</p></section>
+  <section class="card"><h3>Install app</h3>
+    <p id="instat">Checking whether this browser can install the app…</p>
+    <div class="row"><button class="btn go" id="install" hidden>⬇ Install app</button><span class="ok" id="installed" hidden>✓ Installed. You're using the app.</span></div>
+  </section>
+  <section class="card"><h3>App link</h3><p class="mute">Open this link on any device, then install it from there.</p>
+    <div class="row"><input class="link" id="applink" readonly aria-label="App link"><button class="btn" id="copylink">Copy</button><button class="btn" id="sharelink" hidden>Share</button></div>
+  </section>
+  <section class="card"><h3>Install by hand</h3><p class="mute">If there's no Install button above, use your browser's own menu. Your device is highlighted.</p>
+    <ul class="how" id="how">
+      <li data-os="desktop-chromium"><b>Laptop: Chrome or Edge</b>Click the install icon at the right end of the address bar, or open the ⋮ / … menu and choose <i>Install Course Player</i> (Edge: <i>Apps → Install this site as an app</i>).</li>
+      <li data-os="android"><b>Android: Chrome</b>Tap the ⋮ menu, then <i>Install app</i> or <i>Add to Home screen</i>.</li>
+      <li data-os="ios"><b>iPhone / iPad: Safari</b>Tap the Share button (square with an arrow), then <i>Add to Home Screen</i>, then <i>Add</i>.</li>
+      <li data-os="mac-safari"><b>Mac: Safari</b>Open the <i>File</i> menu (or Share button) and choose <i>Add to Dock</i>.</li>
+      <li data-os="firefox"><b>Firefox</b>Desktop Firefox can't install web apps. Open the link in Chrome or Edge instead. On Android Firefox, use ⋮ → <i>Install</i>.</li>
+    </ul>
+  </section>
+</div></div>
 <div class="pv" id="pv" hidden><iframe id="pframe" title="Page"></iframe></div>
+<script>
+// Install app: Chrome/Edge (laptop + Android) fire beforeinstallprompt; Safari and Firefox need the manual steps.
+(() => {
+  const $ = id => document.getElementById(id);
+  let ask = null;
+  const ua = navigator.userAgent;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const os = ios ? 'ios' : /Android/.test(ua) ? (/Firefox/.test(ua) ? 'firefox' : 'android') : /Firefox/.test(ua) ? 'firefox'
+    : (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) ? 'mac-safari' : 'desktop-chromium';
+  const link = location.origin + location.pathname;
+  function status() {
+    const st = $('instat'); if (!st) return;
+    $('install').hidden = !ask; $('installed').hidden = !standalone;
+    if (standalone) st.textContent = 'This app is already installed on this device.';
+    else if (ask) st.textContent = 'Your browser can install this app. Click the button below.';
+    else if (location.protocol !== 'https:' && location.hostname !== 'localhost') st.textContent = 'Install works only when the app is opened from its https link (GitHub Pages or Vercel). Use the link below.';
+    else if (window.top !== window) st.textContent = 'This preview runs inside another page, so it can\'t be installed here. Open the app link below in its own tab.';
+    else st.textContent = 'No install button from this browser right now. It may already be installed, or it needs the manual steps below.';
+  }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; status(); });
+  addEventListener('appinstalled', () => { ask = null; const st = $('instat'); if (st) st.textContent = 'Installed. Look for "Course Player" in your apps or on your home screen.'; $('install').hidden = true; });
+  addEventListener('DOMContentLoaded', () => {
+    $('applink').value = link;
+    document.querySelectorAll('#how li').forEach(li => { if (li.dataset.os === os) { li.classList.add('me'); li.querySelector('b').insertAdjacentHTML('beforeend', '<span class="tag">this device</span>'); li.parentNode.prepend(li); } });
+    $('install').onclick = async () => { if (!ask) return; ask.prompt(); const r = await ask.userChoice; ask = null; if (r.outcome !== 'accepted') status(); else $('install').hidden = true; };
+    $('copylink').onclick = async () => { try { await navigator.clipboard.writeText(link); } catch { $('applink').select(); document.execCommand('copy'); } $('copylink').textContent = 'Copied ✓'; setTimeout(() => $('copylink').textContent = 'Copy', 1500); };
+    if (navigator.share) { $('sharelink').hidden = false; $('sharelink').onclick = () => navigator.share({ title: 'Course Player', url: link }).catch(() => {}); }
+    status();
+  });
+})();
+</script>
 <script src="courses.js"></script>
 <script>
 {
@@ -375,12 +442,14 @@ addEventListener('keydown', e => {
   else if (e.key === 'r' || e.key === 'R') $('reset').click();
 });
 const PAGES = window.PAGES || [];
-const ico = { learn: '<path d="M2 3h5v10H2zM9 3h5v10H9z"/>', page: '<path d="M3 2h7l3 3v9H3zM10 2v3h3"/>' };
+const ico = { set: '<circle cx="8" cy="8" r="2.3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/>', learn: '<path d="M2 3h5v10H2zM9 3h5v10H9z"/>', page: '<path d="M3 2h7l3 3v9H3zM10 2v3h3"/>' };
 function tabs(active) {
-  $('tabs').innerHTML = [{ id: '', title: 'Learn', k: 'learn' }, ...PAGES.map(p => ({ ...p, k: 'page' }))].map(t =>
+  $('tabs').innerHTML = [{ id: '', title: 'Learn', k: 'learn' }, ...PAGES.map(p => ({ ...p, k: 'page' })), { id: 'settings', title: 'Settings', k: 'set' }].map(t =>
     `<a class="tab${t.id === active ? ' on' : ''}" href="#${esc(t.id || cur?.l.id || '')}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">${ico[t.k]}</svg>${esc(t.title)}</a>`).join('');
 }
 function route(id, s) {
+  if (id === 'settings') { if (!cur && all[0]) open(all[0].l.id); stop(); document.querySelector('.app').hidden = true; $('pv').hidden = true; $('settings').hidden = false; document.body.classList.remove('nav'); tabs('settings'); return; }
+  $('settings').hidden = true;
   const pg = PAGES.find(p => p.id === id);
   document.querySelector('.app').hidden = !!pg; $('pv').hidden = !pg;
   if (pg) { if (!cur && all[0]) open(all[0].l.id); stop(); if ($('pframe').getAttribute('src') !== pg.src) $('pframe').src = pg.src; $('pframe').title = pg.title; document.body.classList.remove('nav'); tabs(pg.id); return; }
