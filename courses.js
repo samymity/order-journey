@@ -43,6 +43,8 @@ window.PAGES = [
   it works out which pieces are on screen at every step, so the picture builds up like a movie.
   doodleJourney(steps, 'robot' or 'hotel') picks the scene.
   Robot pieces: frame jvm books tools beans m1 m2 m3 road pb lk db crew door cust heap note obj queue logs gc bad good
+  Kitchen pieces: kitchen manual new oven blender coffee btns fields bool call recipe rice race lock
+    kitchen tokens: box = cook 1, slip = cook 2; spots: home1 home2 oven blender blender2 wait coffee rice
   Git pieces: lib book clone c1 c2 c3 check branch d2 c4 toc toc4 push pull writers conflict
     git tokens: box = 📄 page, slip = 📖 copy; spots: c1 c2 c3 c4 d1 d2 line lib book up down
   Hotel pieces: city cross hotel mgr you plan room single g1 g2 g3 inj1 inj2 inj3 hk rules con bad good
@@ -190,6 +192,47 @@ window.COURSES = [
               { title: 'Fix it and push again', short: 'Resolve', focus: ['conflict', 'push'], text: 'Pick the right wording, `git add` and `git commit`, then `git push` the fixed page up to the library.', data: { box: 'line', slip: 'up', note: 'Resolve → commit → push' } },
               { title: 'In one line', short: 'Recap', focus: ['lib', 'book'], idea: 'Clone the book, add pages, push up, pull down.', text: 'The library (GitHub) keeps every book (repo). You clone a copy, add pages (commits), draft on branches, merge, **push** them up and **pull** others\u2019 pages down.', data: { note: 'Library ⬆ push · pull ⬇ my copy' } }
             ], 'git')
+          }
+        ]
+      },
+      {
+        title: 'Java kitchen',
+        color: '#f2c3a3',
+        lessons: [
+          {
+            id: 'java-kitchen-movie',
+            title: 'Threads are cooks, objects are appliances',
+            minutes: 6,
+            level: 'Beginner',
+            speed: 1000,
+            summary: 'Objects never act on their own. A Java program is a kitchen: cooks (threads) walk up to appliances (objects) and press their buttons (methods).',
+            learn: [
+              { text: 'Class = the design, new = a real appliance', at: 4 },
+              { text: 'Only threads move; objects just sit there', at: 6 },
+              { text: 'Methods are buttons, fields are what is inside', at: 11 },
+              { text: 'One method can call another object’s method', at: 12 },
+              { text: 'Race conditions and synchronized', at: 16 }
+            ],
+            visual: 'doodle',
+            steps: doodleJourney([
+              { title: 'The kitchen', short: 'Program', add: ['kitchen'], focus: ['kitchen'], text: 'Picture a Java program as a **kitchen**. Let’s fill it up.', data: { note: 'Program = kitchen' } },
+              { title: 'The design (class)', short: 'Class', add: ['manual'], focus: ['manual'], idea: 'A class is only the design, not a real appliance.', text: 'A **class** is the appliance’s design or manual. `class Oven { ... }` describes an oven; it does not cook anything.', data: { note: 'class Oven = the manual' } },
+              { title: 'Build one with new', short: 'new', add: ['new', 'oven'], focus: ['oven', 'new'], text: '`new Oven()` builds one real oven from the design. That real oven is an **object**.', data: { note: 'new Oven() → an object' } },
+              { title: 'More appliances', short: 'Objects', add: ['blender', 'coffee'], focus: ['blender', 'coffee'], text: 'Every `new` builds another object: a blender, a coffee machine.', data: { note: 'More objects' } },
+              { title: 'Appliances never move', short: 'Idle', focus: ['oven', 'blender', 'coffee'], idea: 'Objects never act on their own.', text: 'Nothing happens yet. An appliance never wakes up and cooks by itself. **Objects just sit there.**', data: { note: 'Objects do nothing alone' } },
+              { title: 'Hire a cook (thread)', short: 'Thread', text: 'A **cook** is a **thread**. Cooks are the only ones who move and do work.', data: { box: 'home1', note: 'Thread = cook' } },
+              { title: 'The recipe', short: 'main()', add: ['recipe'], focus: ['recipe'], text: 'The cook follows a **recipe**: your code, starting at `main()`.', data: { box: 'home1', note: 'Recipe = main()' } },
+              { title: 'Buttons are methods', short: 'Methods', add: ['btns'], focus: ['btns'], text: 'Each appliance has **buttons**: its **methods**. `bake(180)`, `isHot()`, `blend()`, `brew()`.', data: { box: 'home1', note: 'Methods = buttons' } },
+              { title: 'Press bake(180)', short: 'Call', focus: ['oven'], text: 'The cook walks to the oven and presses `bake(180)`, then follows the steps written for that button.', data: { box: 'oven', note: 'cook calls oven.bake(180)' } },
+              { title: 'What is inside (fields)', short: 'Fields', add: ['fields'], focus: ['fields'], text: '**Fields** are what is inside an appliance: the oven’s `temp` is now 180°, the coffee machine holds 12 `beans`.', data: { box: 'oven', note: 'Fields = the inside' } },
+              { title: 'A yes/no button', short: 'Return', add: ['bool'], focus: ['bool'], text: '`isHot()` doesn’t change anything. It **returns** an answer: `true`.', data: { box: 'oven', note: 'isHot() returns boolean' } },
+              { title: 'One button presses another', short: 'Chain', add: ['call'], focus: ['call', 'coffee'], idea: 'A method can call another object’s method.', text: 'The steps behind `bake()` say “now press the coffee machine’s `brew()`”. The same cook walks over: one method calling another object’s method.', data: { box: 'coffee', note: 'oven → coffee.brew()' } },
+              { title: 'Buy a new appliance', short: 'New class', add: ['rice'], focus: ['rice'], text: 'Need something new? Write a **helper class**, like buying a rice cooker. The same cooks can now press `cook()`.', data: { box: 'rice', note: 'new RiceCooker()' } },
+              { title: 'A second cook', short: '2 threads', text: 'Hire another cook: a **second thread**. Now two cooks work at the same time.', data: { box: 'home1', slip: 'home2', note: 'Two threads' } },
+              { title: 'Same blender, same moment', short: 'Race', add: ['race'], focus: ['blender', 'race'], text: 'Both cooks press the **same blender** at once. Their steps get mixed up: a **race condition**.', data: { box: 'blender', slip: 'blender2', note: 'Race condition!' } },
+              { title: 'Add a lock', short: 'synchronized', add: ['lock'], remove: ['race'], focus: ['lock', 'blender'], text: '`synchronized` puts a **lock** on the blender: one cook at a time, the other waits.', data: { box: 'blender', slip: 'wait', note: 'synchronized = lock' } },
+              { title: 'In one line', short: 'Recap', focus: ['kitchen'], idea: 'Cooks (threads) press buttons (methods) on appliances (objects).', text: 'Classes are designs, `new` builds appliances (objects), fields are what is inside, methods are buttons, and **threads are the cooks** who do all the work.', data: { box: 'home1', slip: 'home2', note: 'Threads cook, objects wait' } }
+            ], 'kitchen')
           }
         ]
       }
