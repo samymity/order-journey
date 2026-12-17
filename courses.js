@@ -43,6 +43,8 @@ window.PAGES = [
   it works out which pieces are on screen at every step, so the picture builds up like a movie.
   doodleJourney(steps, 'robot' or 'hotel') picks the scene.
   Robot pieces: frame jvm books tools beans m1 m2 m3 road pb lk db crew door cust heap note obj queue logs gc bad good
+  Git pieces: book c1 c2 c3 check branch d2 c4 toc toc4 writers conflict lib push pull
+    git tokens: box = 📄 page, slip = 📖 copy; spots: c1 c2 c3 c4 d1 d2 line book lib
   Hotel pieces: city cross hotel mgr you plan room single g1 g2 g3 inj1 inj2 inj3 hk rules con bad good
     hotel tokens: box = 📜 blueprint, slip = 🔑 room key; spots: plan mgr room g1 g2 g3
   data: { box: spot, slip: spot, open: true (door), note }   spots: cust desk ctrl rule repo db q logs
@@ -258,6 +260,46 @@ window.COURSES = [
               { title: 'The rule book', short: 'Config', add: ['rules'], focus: ['rules'], text: 'Settings come from `application.yml`, the hotel rule book, read with `@Value`.', data: { note: 'Config from application.yml' } },
               { title: 'In one line', short: 'Recap', focus: ['plan', 'hotel', 'room'], idea: 'You give the plan. Spring builds it once and hands it out.', text: 'You give the plan. Spring builds the room once, looks after it, and hands it to whoever needs it. No more building a house in every city.', data: { note: 'Plan → build once → share' } }
             ], 'hotel')
+          }
+        ]
+      },
+      {
+        title: 'Git as a book',
+        color: '#f5e8bf',
+        lessons: [
+          {
+            id: 'git-book-movie',
+            title: 'Git is a book you write together',
+            minutes: 6,
+            level: 'Beginner',
+            speed: 1000,
+            summary: 'Git told as a book: every commit is a saved page with a date and a note, the log is the table of contents, branches are draft copies, and the library keeps the shared copy.',
+            learn: [
+              { text: 'What a repo and a commit are', at: 4 },
+              { text: 'How git log and checkout work', at: 6 },
+              { text: 'Branches and merges', at: 9 },
+              { text: 'Why conflicts happen and how to fix them', at: 12 },
+              { text: 'Push and pull with the shared copy', at: 15 }
+            ],
+            visual: 'doodle',
+            steps: doodleJourney([
+              { title: 'The repo is a book', short: 'Repo', add: ['book'], focus: ['book'], text: 'A Git **repository** is a book about your project. `git init` opens a fresh, empty book.', data: { note: 'git init: a new book' } },
+              { title: 'Save the first page', short: 'Commit', add: ['c1'], focus: ['c1'], idea: 'A commit is a saved page: what changed, when, and why.', text: 'A **commit** saves a page: a snapshot of your files with a date and a note on what changed. `git commit -m "add title"`', data: { box: 'c1', note: 'p1 · Mon · add title' } },
+              { title: 'Another page', short: 'Page 2', add: ['c2'], focus: ['c2'], text: 'Each new commit is a new page that points back to the one before it.', data: { box: 'c2', note: 'p2 · Tue · intro' } },
+              { title: 'And another', short: 'Page 3', add: ['c3'], focus: ['c3'], text: 'Pages are never torn out. The book keeps its whole history.', data: { box: 'c3', note: 'p3 · Wed · chapter 1' } },
+              { title: 'The table of contents', short: 'Log', add: ['toc'], focus: ['toc'], text: '`git log` is the **table of contents**: every page, newest first, with its date and note.', data: { note: 'git log' } },
+              { title: 'Flip back to an old page', short: 'Checkout', add: ['check'], focus: ['c1', 'check'], text: '`git checkout <page>` flips back to an old page to read the book as it was then. The newer pages are still there.', data: { box: 'c1', note: 'checkout: read an old page' } },
+              { title: 'Start a draft copy', short: 'Branch', add: ['branch'], focus: ['branch'], idea: 'A branch lets you try a chapter without touching the real book.', text: 'A **branch** is a draft copy for trying a new chapter. `git switch -c chapter-2`', data: { box: 'd1', note: 'Branch chapter-2' } },
+              { title: 'Keep writing the draft', short: 'Draft', add: ['d2'], focus: ['d2'], text: 'New pages go into the draft only. The main book stays exactly as it was.', data: { box: 'd2', note: 'Main book untouched' } },
+              { title: 'Merge the chapter back', short: 'Merge', add: ['c4', 'toc4'], focus: ['c4', 'toc4'], text: 'Happy with the chapter? **Merge** puts the draft back into the book as a new page. `git merge chapter-2`', data: { box: 'c4', note: 'Merged into main' } },
+              { title: 'Two writers', short: 'Writers', add: ['writers'], focus: ['writers'], text: 'Two people write in their own copies of the book at the same time.', data: { note: 'Two writers, two copies' } },
+              { title: 'A conflict', short: 'Conflict', add: ['conflict'], focus: ['conflict'], text: 'Both changed **the same line**. Git cannot guess which one is right, so it stops and marks the line as a **conflict**.', data: { box: 'line', note: 'Same line, two edits' } },
+              { title: 'Fix it and save', short: 'Resolve', focus: ['conflict'], text: 'You pick the right wording, then save a new page with `git add` and `git commit`. Conflict fixed.', data: { box: 'line', note: 'Choose, then commit' } },
+              { title: 'The library', short: 'Remote', add: ['lib'], focus: ['lib'], text: 'The shared copy lives in a **library** (a remote, like GitHub). Everyone syncs with it.', data: { note: 'The remote: origin' } },
+              { title: 'Push your pages', short: 'Push', add: ['push'], focus: ['push', 'lib'], text: '`git push` sends your new pages to the library\u2019s copy.', data: { slip: 'lib', note: 'git push' } },
+              { title: 'Pull theirs', short: 'Pull', add: ['pull'], focus: ['pull', 'book'], text: '`git pull` brings other writers\u2019 new pages from the library into your copy.', data: { slip: 'book', note: 'git pull' } },
+              { title: 'In one line', short: 'Recap', focus: ['book', 'toc', 'lib'], idea: 'Save pages, read the contents, draft on branches, merge, and sync with the library.', text: 'Git is a book you write together: commits are pages, the log is the contents, branches are drafts, merges bring them home, and push/pull keep your copy and the library\u2019s in step.', data: { note: 'Pages · contents · drafts · library' } }
+            ], 'git')
           }
         ]
       }
