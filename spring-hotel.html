@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring as a hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1a1a,#ecebe6);--blue:light-dark(#2457d6,#82a7ff);--red:light-dark(#d33a2b,#ff8a7a);--line:light-dark(#e3eaf6,#20252d);--card:light-dark(#f4f7fc,#1a1e24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Patrick Hand","Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.d{stroke-dashoffset:0!important}.t,.f{opacity:1!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font:700 40px/1.05 Caveat,cursive;margin:4px 0 10px}
+h1 span{color:var(--blue)}
+.stage{background:var(--bg) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);border:2px solid var(--ink);border-radius:14px 6px 16px 8px;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.d{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease forwards var(--d)}
+.d.b{stroke:var(--blue)}.d.r{stroke:var(--red)}
+text{fill:var(--ink);font-family:Caveat,cursive;font-weight:700}
+text.b{fill:var(--blue)}text.r{fill:var(--red)}
+.t,.f{opacity:0;animation:fade .5s ease forwards var(--d)}
+.f{fill:color-mix(in srgb,var(--blue) 14%,transparent)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+</style>
+<main>
+<h1>Spring is a <span>hotel</span>, not a house</h1>
+<div class="stage">
+<svg viewBox="0 0 800 440" role="img" aria-labelledby="st">
+<defs><filter id="w"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<g id="sc" filter="url(#w)"></g>
+</svg>
+</div>
+
+<style>
+.cap{display:grid;gap:10px;margin-top:14px}
+.cap h2{font:700 32px/1.05 Caveat,cursive;margin:0;color:var(--blue)}
+.cap p{margin:0;max-width:70ch}
+.n{font-size:15px;opacity:.75}
+pre{margin:0;background:var(--card);border:2px dashed var(--ink);border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+pre:empty{display:none}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+button{font:inherit;font-size:18px;min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:12px 5px 12px 6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;margin-inline-start:auto}
+.dots button{min-height:0;width:16px;height:16px;padding:0;border-radius:50%}
+.dots button.on{background:var(--blue);border-color:var(--blue)}
+</style>
+<section class="cap" aria-live="polite">
+<div class="n" id="num"></div>
+<h2 id="st"></h2>
+<p id="tx"></p>
+<pre id="cd"></pre>
+</section>
+<div class="ctl">
+<button id="pv">Previous</button>
+<button id="pl">Play</button>
+<button id="nx" class="go">Next</button>
+<div class="dots" id="dots"></div>
+</div>
+</main>
+
+<script>
+{
+let D=0;
+const nd=s=>(D+=(s??.12)).toFixed(2);
+const P=(d,c='',s)=>`<path class="d ${c}" pathLength="1" d="${d}" style="--d:${nd(s)}s"/>`;
+const T=(x,y,s,z=26,c='')=>`<text class="t ${c}" x="${x}" y="${y}" font-size="${z}" text-anchor="middle" style="--d:${nd(.1)}s">${s}</text>`;
+const circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const house=(x,y,c='')=>P(`M${x} ${y}h70v55h-70z`,c,.2)+P(`M${x-8} ${y}L${x+35} ${y-38}L${x+78} ${y}`,c)+P(`M${x+27} ${y+55}v-26h16v26`,c,.08);
+const person=(x,y,l,c='')=>P(circ(x,y,10),c,.15)+P(`M${x} ${y+10}v32`,c,.06)+P(`M${x-16} ${y+22}h32`,c,.06)+P(`M${x-12} ${y+62}L${x} ${y+42}L${x+12} ${y+62}`,c,.06)+(l?T(x,y+84,l,24,c):'');
+const hotel=(x,y,w=220,h=150)=>{
+  let s=P(`M${x} ${y}h${w}v${h}h${-w}z`,'',.25)+P(`M${x+20} ${y-34}h${w-40}v26h${-(w-40)}z`,'b')+T(x+w/2,y-13,'SPRING HOTEL',24,'b');
+  const ww=(w-36)/4-14;
+  for(let r=0;r<2;r++)for(let i=0;i<4;i++){const wx=x+18+i*((w-36)/4)+7,wy=y+22+r*48;s+=P(`M${wx} ${wy}h${ww}v30h${-ww}z`,'',.04)}
+  return s+P(`M${x+w/2-18} ${y+h}v-40h36v40`,'',.08);
+};
+const room=(x,y,l)=>`<rect class="f" x="${x}" y="${y}" width="150" height="95" rx="6" style="--d:${nd(.05)}s"/>`+P(`M${x} ${y}h150v95h-150z`,'b',.2)+T(x+75,y+30,l,21,'b')+P(`M${x+25} ${y+75}h100v-20h-100z`,'',.1)+P(`M${x+30} ${y+55}v-10h24v10`,'',.06)+P(`M${x+25} ${y+75}v10`,'',.04)+P(`M${x+125} ${y+75}v10`,'',.04);
+const arrow=(x1,y1,x2,y2,c='',b=30)=>{
+  const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,cx=mx-dy/L*b,cy=my+dx/L*b,a=Math.atan2(y2-cy,x2-cx),h=13;
+  const q=t=>`${(x2-h*Math.cos(a+t)).toFixed(1)} ${(y2-h*Math.sin(a+t)).toFixed(1)}`;
+  return P(`M${x1} ${y1}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`,c,.2)+P(`M${q(.5)}L${x2} ${y2}L${q(-.5)}`,c,.08);
+};
+const paper=(x,y,w,h,ls)=>P(`M${x} ${y}h${w-18}l18 18v${h-18}h${-w}z`,'b',.2)+P(`M${x+w-18} ${y}v18h18`,'b',.05)+ls.map((l,i)=>T(x+w/2,y+40+i*28,l,22,'b')).join('');
+const cross=(x,y,s)=>P(`M${x-s} ${y-s}L${x+s} ${y+s}`,'r',.15)+P(`M${x+s} ${y-s}L${x-s} ${y+s}`,'r',.1);
+const suitcase=(x,y)=>P(`M${x} ${y}h70v48h-70z`,'',.15)+P(`M${x+24} ${y}v-10h22v10`,'',.06);
+const broom=(x,y)=>P(`M${x} ${y}L${x+28} ${y+66}`,'',.1)+P(`M${x+28} ${y+66}l-10 18`,'',.04)+P(`M${x+28} ${y+66}l2 20`,'',.04)+P(`M${x+28} ${y+66}l12 16`,'',.04);
+const tray=(x,y)=>P(`M${x-26} ${y}h52`,'',.1)+P(`M${x-18} ${y}a18 14 0 0 1 36 0`,'',.08);
+const book=(x,y)=>P(`M${x} ${y}h130v70h-130z`,'b',.15)+P(`M${x+14} ${y}v70`,'b',.05)+T(x+72,y+44,'application.yml',22,'b');
+
+const S=[
+{h:'The big idea',
+ t:'Without Spring, every class builds the objects it needs by itself. That is like buying a new house in every city you visit. With Spring, a manager builds each object once, like a hotel room, and anyone who needs it gets it. Tap Next to walk through it.',
+ c:'',
+ f:()=>T(400,70,'A house in every city… or one hotel room?',34)+house(150,230)+T(185,345,'build your own',26)+T(185,378,'new Object()',24,'r')+T(400,285,'vs',46,'r')+hotel(500,200,220,150)+T(610,400,'Spring manages it',26,'b')},
+{h:'Without Spring: a house in every city',
+ t:'Each class writes new OrderRepository() and builds its own copy. Three classes means three copies. It is slow, wastes memory, and you cannot swap in a fake one for testing.',
+ c:'class OrderService {\n  OrderRepository repo = new OrderRepository(); // builds its own house\n}',
+ f:()=>['City A','City B','City C'].map((c,i)=>{const x=60+i*250;return T(x+95,95,c,30)+house(x,200)+person(x+150,185,['Controller','OrderService','AuditService'][i])+T(x+95,345,'new OrderRepository()',22,'r')}).join('')+T(400,412,'Same thing built 3 times: slow, costly, hard to test',28,'r')},
+{h:'The hotel opens',
+ t:'When the app starts, Spring opens its hotel: the IoC container, also called the ApplicationContext. Its manager will build, keep and hand out every room.',
+ c:'public static void main(String[] args) {\n  SpringApplication.run(App.class, args); // the hotel opens\n}',
+ f:()=>T(400,70,'App starts: the Spring Hotel opens',34)+hotel(260,170,240,170)+person(640,200,'Manager','b')+T(640,312,'ApplicationContext',24,'b')+arrow(610,235,520,255,'b',-20)+T(400,405,'It builds and keeps every room (object)',28,'b')},
+{h:'You give the blueprint',
+ t:'You do not build the room. You write the class and mark it @Repository, @Service or @Component. That is the blueprint. Spring reads it and builds the room (a bean) once, at startup.',
+ c:'@Repository\npublic class OrderRepository { ... } // the blueprint',
+ f:()=>T(400,85,'You give the plan. Spring builds the room.',32)+person(70,200,'You')+paper(120,160,170,120,['@Repository','class OrderRepo'])+arrow(300,220,385,220,'b',-25)+person(435,200,'Manager','b')+arrow(470,220,555,220,'b',-25)+room(565,175,'OrderRepository')+T(400,400,'Built once, at startup',28,'b')},
+{h:'Guests check in',
+ t:'Any class that needs the room just asks for it in its constructor (or with @Autowired). Spring hands the room over. This is Dependency Injection.',
+ c:'@Service\npublic class OrderService {\n  private final OrderRepository repo;\n  public OrderService(OrderRepository repo) { // check-in\n    this.repo = repo;\n  }\n}',
+ f:()=>T(400,70,'Guests check in and get the room',34)+room(325,140,'OrderRepository')+person(90,160,'OrderService')+person(710,160,'AuditService')+person(400,320,'ReportService')+arrow(320,190,125,195,'b',25)+T(220,150,'@Autowired',24,'b')+arrow(480,190,675,195,'b',-25)+T(580,150,'@Autowired',24,'b')+arrow(400,240,400,300,'b',0)},
+{h:'One room, shared',
+ t:'By default every bean is a singleton: one object shared by every guest. That makes it fast and cheap. The one rule: do not keep per-user data in fields. Keep it in local variables inside the method.',
+ c:'@Service\nclass OrderService {\n  private String currentUser;   // BAD: luggage left in a shared room\n  void check(String user) {\n    String u = user;            // GOOD: kept local to this request\n  }\n}',
+ f:()=>T(400,60,'Singleton: one room, many guests',34,'b')+room(325,110,'OrderRepository')+person(110,130,'OrderService')+P('M140 165Q230 140 318 155','b')+person(690,130,'AuditService')+P('M660 165Q570 140 482 155','b')+T(400,262,'1 object, shared by all',26,'b')+suitcase(150,322)+cross(185,345,38)+T(475,335,"Don't leave luggage in the room",28,'r')+T(475,366,'no per-user fields; use local variables',22,'r')},
+{h:'Housekeeping and concierge',
+ t:'Spring also looks after the room. @PostConstruct runs setup before check-in, @PreDestroy cleans up at checkout, and @Transactional is the concierge who opens and closes the database transaction around your work. Settings come from application.yml, the hotel rule book.',
+ c:'@PostConstruct void ready() { }       // clean before check-in\n@Transactional void save(Order o) { }  // concierge wraps the work\n@Value("${db.url}") String url;        // from the rule book',
+ f:()=>T(400,60,'The hotel also cleans and helps',34)+room(325,120,'OrderRepository')+person(110,140,'Housekeeping')+broom(130,148)+T(110,262,'@PostConstruct',22,'b')+T(110,288,'@PreDestroy',22,'b')+person(690,140,'Concierge')+tray(716,158)+T(690,262,'@Transactional',22,'b')+book(335,300)+T(400,415,'Rule book: settings read with @Value',26,'b')},
+{h:'In one line',
+ t:'You give the plan. Spring builds the room once, looks after it, and hands it to whoever needs it in an instant. No more building a house in every city.',
+ c:'',
+ f:()=>T(400,60,'No more building a house in every city',34,'b')+paper(40,150,150,100,['@Service','@Repository'])+T(115,295,'1. You give the plan',24)+arrow(200,200,262,200,'b',-20)+hotel(275,160,200,150)+T(375,360,'2. Spring builds and manages',24)+arrow(490,200,555,200,'b',-20)+person(600,170,'')+person(670,170,'')+person(740,170,'')+T(670,300,'3. Everyone shares',24)}
+];
+
+const $=i=>document.getElementById(i),sc=$('sc'),dots=$('dots');
+dots.innerHTML=S.map((_,k)=>`<button aria-label="Step ${k+1}" data-k="${k}"></button>`).join('');
+let i=0,timer=null;
+const show=k=>{
+  i=Math.max(0,Math.min(S.length-1,k));D=0;
+  const s=S[i];sc.innerHTML=s.f();
+  $('st').textContent=s.h;$('tx').textContent=s.t;$('cd').textContent=s.c;
+  $('num').textContent=`Step ${i+1} of ${S.length}`;
+  $('pv').disabled=i===0;$('nx').disabled=i===S.length-1;
+  [...dots.children].forEach((b,n)=>b.classList.toggle('on',n===i));
+};
+const stop=()=>{clearInterval(timer);timer=null;$('pl').textContent='Play'};
+const play=()=>{if(i===S.length-1)show(0);$('pl').textContent='Pause';timer=setInterval(()=>{if(i>=S.length-1)return stop();show(i+1)},8000)};
+$('pv').onclick=()=>{stop();show(i-1)};
+$('nx').onclick=()=>{stop();show(i+1)};
+$('pl').onclick=()=>timer?stop():play();
+dots.onclick=e=>{const k=e.target.dataset?.k;if(k!=null){stop();show(+k)}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();show(i+1)}if(e.key==='ArrowLeft'){stop();show(i-1)}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let s=1;const tb=$('tb');setInterval(()=>tb.setAttribute('seed',s=s%3+1),170)}
+show(0);
+}
+</script>
+</body>
+</html>

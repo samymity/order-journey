@@ -41,15 +41,18 @@ window.PAGES = [
 /*
   doodleJourney: for the 'doodle' visual. Write each step with add:[pieces] (and remove:[...]);
   it works out which pieces are on screen at every step, so the picture builds up like a movie.
-  Pieces: frame jvm books tools beans m1 m2 m3 road pb lk db crew door cust heap note obj queue logs gc bad good
+  doodleJourney(steps, 'robot' or 'hotel') picks the scene.
+  Robot pieces: frame jvm books tools beans m1 m2 m3 road pb lk db crew door cust heap note obj queue logs gc bad good
+  Hotel pieces: city cross hotel mgr you plan room single g1 g2 g3 inj1 inj2 inj3 hk rules con bad good
+    hotel tokens: box = 📜 blueprint, slip = 🔑 room key; spots: plan mgr room g1 g2 g3
   data: { box: spot, slip: spot, open: true (door), note }   spots: cust desk ctrl rule repo db q logs
   lesson.speed: milliseconds per step when Play is on (default 1000).
 */
-function doodleJourney(steps) {
+function doodleJourney(steps, scene) {
   let on = [];
   return steps.map(s => {
     on = on.filter(x => !(s.remove || []).includes(x)).concat((s.add || []).filter(x => !on.includes(x)));
-    return { ...s, data: { ...(s.data || {}), show: [...on], focus: s.focus || [] } };
+    return { ...s, data: { ...(s.data || {}), scene, show: [...on], focus: s.focus || [] } };
   });
 }
 
@@ -214,6 +217,62 @@ window.COURSES = [
             minutes: 3,
             summary: 'The original one-page ink doodle with every part labelled.',
             page: 'robot-analogy.html'
+          }
+        ]
+      }
+    ]
+  }
+  ,
+  {
+    id: 'spring-hotel',
+    title: 'Spring as a hotel',
+    tagline: 'Spring IoC and dependency injection',
+    modules: [
+      {
+        title: 'The Spring Hotel',
+        color: '#8fb3e0',
+        lessons: [
+          {
+            id: 'spring-hotel-movie',
+            title: 'Spring is a hotel, not a house',
+            minutes: 6,
+            level: 'Beginner',
+            speed: 1000,
+            summary: 'Why Spring builds your objects for you, told as a hotel: you hand over the blueprint, the manager builds the room once, and every guest who needs it gets the key.',
+            learn: [
+              { text: 'Why new-ing your own objects hurts', at: 2 },
+              { text: 'What the IoC container (ApplicationContext) does', at: 4 },
+              { text: 'How a bean is built from your blueprint', at: 7 },
+              { text: 'How dependency injection hands it out', at: 10 },
+              { text: 'Singletons, lifecycle hooks and config', at: 16 }
+            ],
+            visual: 'doodle',
+            steps: doodleJourney([
+              { title: 'A house in every city', short: 'Houses', add: ['city'], focus: ['city'], text: 'Without Spring, every class builds what it needs itself: `new OrderRepository()`. That is like buying a new house in every city you visit.', data: { note: 'Each class builds its own copy' } },
+              { title: 'Slow, costly, hard to test', short: 'Problem', add: ['cross'], focus: ['cross'], text: 'Three classes means **three copies** of the same thing. It wastes memory, and you cannot swap in a fake one for testing.', data: { note: 'Same thing built 3 times' } },
+              { title: 'The hotel opens', short: 'Hotel', add: ['hotel'], focus: ['hotel'], text: 'When the app starts, `SpringApplication.run(...)` opens the **Spring Hotel**: the IoC container.', data: { note: 'App starts: the hotel opens' } },
+              { title: 'Meet the manager', short: 'Manager', add: ['mgr'], focus: ['mgr'], idea: 'The ApplicationContext builds, keeps and hands out every object.', text: 'The **manager** is the `ApplicationContext`. It will build, keep and hand out every room.', data: { note: 'ApplicationContext' } },
+              { title: 'You write the blueprint', short: 'Blueprint', add: ['you', 'plan'], focus: ['plan'], text: 'You do not build the room. You write the class and mark it `@Repository`, `@Service` or `@Component`. That is the **blueprint**.', data: { box: 'plan', note: '@Repository = the blueprint' } },
+              { title: 'Hand it to the manager', short: 'Scan', focus: ['mgr'], text: 'At startup Spring scans your classes and gives every blueprint to the manager.', data: { box: 'mgr', note: 'Component scan' } },
+              { title: 'The room is built once', short: 'Bean', add: ['room'], focus: ['room'], idea: 'A bean is built once, at startup.', text: 'The manager builds the room: the **OrderRepository bean**. Once, at startup, not every time someone needs it.', data: { box: 'room', note: 'Bean created' } },
+              { title: 'First guest checks in', short: 'Inject 1', add: ['g1', 'inj1'], focus: ['g1', 'inj1'], text: '`OrderService` asks for the room in its constructor. The manager hands over the key. This is **dependency injection**.', data: { slip: 'g1', note: 'OrderService gets the room' } },
+              { title: 'Second guest', short: 'Inject 2', add: ['g2', 'inj2'], focus: ['g2'], text: '`AuditService` asks for the same room and gets a key to it.', data: { slip: 'g2', note: 'AuditService gets the room' } },
+              { title: 'Third guest', short: 'Inject 3', add: ['g3', 'inj3'], focus: ['g3'], text: '`ReportService` checks in too. Nobody wrote `new`.', data: { slip: 'g3', note: 'ReportService gets the room' } },
+              { title: 'One room, shared', short: 'Singleton', add: ['single'], focus: ['room', 'single'], idea: 'Singleton: one object, every guest.', text: 'All three guests share **one** room. By default every bean is a **singleton**: fast and cheap.', data: { note: '1 object, shared by all' } },
+              { title: "Don't leave luggage", short: 'No fields', add: ['bad'], focus: ['bad', 'room'], text: 'Because the room is shared, never keep per-user data in a **field**. One guest\u2019s luggage would end up in another guest\u2019s stay.', data: { note: 'No per-user fields' } },
+              { title: 'Keep it local', short: 'Locals', add: ['good'], focus: ['good'], text: 'Keep request data in **local variables** inside the method. Each call gets its own.', data: { note: 'Use local variables' } },
+              { title: 'Housekeeping', short: 'Lifecycle', add: ['hk'], focus: ['hk'], text: '`@PostConstruct` runs setup before the first check-in; `@PreDestroy` cleans up at checkout.', data: { note: 'Lifecycle hooks' } },
+              { title: 'The concierge', short: 'Tx', add: ['con'], focus: ['con'], text: '`@Transactional` is the **concierge**: it opens a database transaction around your work and commits or rolls it back.', data: { note: '@Transactional' } },
+              { title: 'The rule book', short: 'Config', add: ['rules'], focus: ['rules'], text: 'Settings come from `application.yml`, the hotel rule book, read with `@Value`.', data: { note: 'Config from application.yml' } },
+              { title: 'In one line', short: 'Recap', focus: ['plan', 'hotel', 'room'], idea: 'You give the plan. Spring builds it once and hands it out.', text: 'You give the plan. Spring builds the room once, looks after it, and hands it to whoever needs it. No more building a house in every city.', data: { note: 'Plan → build once → share' } }
+            ], 'hotel')
+          },
+          {
+            id: 'spring-hotel-page',
+            title: 'The hotel explainer (8 scenes)',
+            minutes: 4,
+            summary: 'The original hand-drawn explainer, with code for each scene.',
+            page: 'spring-hotel.html'
           }
         ]
       }
