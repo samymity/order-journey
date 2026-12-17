@@ -219,18 +219,10 @@ window.COURSES = [
             page: 'robot-analogy.html'
           }
         ]
-      }
-    ]
-  }
-  ,
-  {
-    id: 'spring-hotel',
-    title: 'Spring as a hotel',
-    tagline: 'Spring IoC and dependency injection',
-    modules: [
+      },
       {
-        title: 'The Spring Hotel',
-        color: '#8fb3e0',
+        title: 'Spring as a hotel',
+        color: '#c6deb3',
         lessons: [
           {
             id: 'spring-hotel-movie',
@@ -266,13 +258,6 @@ window.COURSES = [
               { title: 'The rule book', short: 'Config', add: ['rules'], focus: ['rules'], text: 'Settings come from `application.yml`, the hotel rule book, read with `@Value`.', data: { note: 'Config from application.yml' } },
               { title: 'In one line', short: 'Recap', focus: ['plan', 'hotel', 'room'], idea: 'You give the plan. Spring builds it once and hands it out.', text: 'You give the plan. Spring builds the room once, looks after it, and hands it to whoever needs it. No more building a house in every city.', data: { note: 'Plan → build once → share' } }
             ], 'hotel')
-          },
-          {
-            id: 'spring-hotel-page',
-            title: 'The hotel explainer (8 scenes)',
-            minutes: 4,
-            summary: 'The original hand-drawn explainer, with code for each scene.',
-            page: 'spring-hotel.html'
           }
         ]
       }
