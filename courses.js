@@ -41,8 +41,10 @@ window.PAGES = [
 /*
   doodleJourney: for the 'doodle' visual. Write each step with add:[pieces] (and remove:[...]);
   it works out which pieces are on screen at every step, so the picture builds up like a movie.
-  doodleJourney(steps, 'robot' or 'hotel') picks the scene.
+  doodleJourney(steps, 'robot', 'hotel', 'git', 'kitchen' or 'street') picks the scene.
   Robot pieces: frame jvm books tools beans m1 m2 m3 road pb lk db crew door cust heap note obj queue logs gc bad good
+  Street pieces: street h1 h2 h3 badge ask found cams card mask mailbox postman office book auditor bad good
+    street tokens: box = 🙋 visitor (request), slip = ✉ audit slip; spots: start h1 h2 h3 end s1 s2 s3 mbox office
   Kitchen pieces: kitchen manual new oven blender coffee btns fields parts spring bool call recipe rice race lock
     kitchen tokens: box = cook 1, slip = cook 2; spots: home1 home2 oven blender blender2 wait coffee rice
   Git pieces: lib book clone c1 c2 c3 check branch d2 c4 toc toc4 push pull writers conflict
@@ -235,6 +237,47 @@ window.COURSES = [
               { title: 'Add a lock', short: 'synchronized', add: ['lock'], remove: ['race'], focus: ['lock', 'blender'], text: '`synchronized` puts a **lock** on the blender: one cook at a time, the other waits.', data: { box: 'blender', slip: 'wait', note: 'synchronized = lock' } },
               { title: 'In one line', short: 'Recap', focus: ['kitchen'], idea: 'Cooks (threads) press buttons (methods) on appliances (objects).', text: 'Classes are designs, appliances are objects (beans), their **parts** are fields (Spring can hand you a part), methods are buttons, and **threads are the cooks** who do all the work.', data: { box: 'home1', slip: 'home2', note: 'Threads cook, objects wait' } }
             ], 'kitchen')
+          }
+        ]
+      },
+      {
+        title: 'Audit as a street',
+        color: '#b9d7a8',
+        lessons: [
+          {
+            id: 'audit-street-movie',
+            title: 'Audit is a street of houses with cameras',
+            minutes: 6,
+            level: 'Beginner',
+            speed: 1000,
+            summary: 'A request is a visitor walking down a street of houses. A camera on every house writes a slip, a postman carries it to the record office, and the book there answers “who did what, and when?”',
+            learn: [
+              { text: 'Cameras = aspects: audit every house without changing it', at: 6 },
+              { text: 'An audit record: who, what, when, result', at: 7 },
+              { text: 'Async: the visitor never waits for the paperwork', at: 9 },
+              { text: 'Append-only books and masked secrets', at: 12 },
+              { text: 'Follow one badge (correlation id) end to end', at: 14 }
+            ],
+            visual: 'doodle',
+            steps: doodleJourney([
+              { title: 'The street', short: 'Street', add: ['street'], focus: ['street'], text: 'Picture **order-service** as a street. Every request walks down it, and each house on the way does one job.', data: { note: 'Service = a street' } },
+              { title: 'The houses', short: 'Houses', add: ['h1', 'h2', 'h3'], focus: ['h1', 'h2', 'h3'], text: 'The **gate house** is the Controller, the **rules house** is the RuleService, and the **store house** is the Repository that saves to the database.', data: { note: 'Each house = one class' } },
+              { title: 'A visitor with a badge', short: 'Badge', add: ['badge'], focus: ['badge'], idea: 'Every record about this visit will carry the same badge number.', text: 'A request arrives: a **visitor** who wants to update order 42. At the start of the street they get a **badge**, `A-42`: the **correlation id**.', data: { box: 'start', note: 'Request + correlation id' } },
+              { title: 'Into the gate house', short: 'Gate', focus: ['h1'], text: 'The gate house checks who the visitor is (**user U7**) and lets them in.', data: { box: 'h1', note: 'Controller: who are you?' } },
+              { title: 'The big question', short: 'Question', add: ['ask'], focus: ['ask'], text: 'Next week someone asks: **who changed order 42, and when?** If nobody wrote it down, nobody knows. The written record is the **audit trail**.', data: { box: 'h1', note: 'Why we audit' } },
+              { title: 'A camera on every house', short: 'Aspect', add: ['cams'], focus: ['cams'], idea: 'An aspect adds the same job to every house without changing the houses.', text: 'We don’t ask every house owner to keep a diary. We put a **camera** on every house: an **aspect** (`@Aspect` with `@Around`) that wraps each method call and watches it.', data: { box: 'h1', note: 'Camera = @Aspect' } },
+              { title: 'The camera writes a slip', short: 'Slip', add: ['card'], focus: ['card'], idea: 'An audit record says who, what, when and the result.', text: 'As the visitor leaves the gate house, the camera writes an **audit slip**: who (user U7), what (update order 42), when (10:42) and the result (OK), plus the badge `A-42`.', data: { box: 'h1', slip: 's1', note: 'Audit record = who, what, when, result' } },
+              { title: 'Drop it in the mailbox', short: 'Queue', add: ['mailbox'], focus: ['mailbox'], idea: 'The visitor never waits for the paperwork.', text: 'The camera drops the slip in the **mailbox**, a **queue** (`@Async`). The visitor walks on to the rules house straight away.', data: { box: 'h2', slip: 'mbox', note: 'Slip → queue, visitor keeps walking' } },
+              { title: 'The postman', short: 'Async', add: ['postman', 'office'], focus: ['postman', 'office'], text: 'A **postman**, a background worker thread, empties the mailbox and carries the slip to the **record office**: the audit store (a table, a log file or a topic).', data: { box: 'h2', slip: 'office', note: 'Worker carries slip to the audit store' } },
+              { title: 'The store house saves', short: 'Save', focus: ['h3', 'cams'], text: 'The store house saves order 42. Its camera writes **another slip with the same badge** `A-42`, so both slips belong to one visit.', data: { box: 'h3', slip: 's3', note: 'Same badge on every slip' } },
+              { title: 'The record book', short: 'Append', add: ['book'], focus: ['book'], idea: 'Append-only: add lines, never edit or erase them.', text: 'In the office every slip becomes a line in the **record book**. Lines are only **added**, never changed or deleted, so nobody can quietly rewrite history.', data: { box: 'h3', slip: 'office', note: 'Append-only' } },
+              { title: 'No secrets on the slip', short: 'Mask', add: ['mask'], focus: ['card', 'mask'], text: 'Passwords, tokens and full card numbers never go on a slip. They are **masked** before writing: `****1234`.', data: { box: 'h3', slip: 'office', note: 'Mask sensitive data' } },
+              { title: 'The visitor goes home', short: 'Reply', text: 'The answer goes back and the visitor leaves the street. The visit is over, but the record stays in the book.', data: { box: 'end', slip: 'office', note: 'Response sent, record kept' } },
+              { title: 'The auditor reads the book', short: 'Trace', add: ['auditor', 'found'], focus: ['auditor', 'book', 'found'], idea: 'Follow one badge number to rebuild the whole visit.', text: 'Next week the **auditor** opens the book, finds order 42 and follows badge `A-42` from line to line: **user U7 updated it at 10:42**, and it was saved. Question answered.', data: { slip: 'office', note: 'Trace by correlation id' } },
+              { title: 'Late, never lost', short: 'Delivery', focus: ['mailbox', 'postman'], text: 'A slip may reach the book a moment after the visit. That is the price of not making visitors wait. Use a queue that keeps slips safe if the office is closed, so **none are lost**.', data: { slip: 'mbox', note: 'Eventual, but reliable' } },
+              { title: 'The golden rule', short: 'Rule', add: ['bad', 'good'], focus: ['bad', 'good'], idea: 'Never keep request data in a shared field.', text: 'Each house is shared by every visitor (a **singleton bean**). If the camera reads the user from a note pinned on the house wall (a **field**), two visitors overwrite each other and slips get the wrong name. Read it from the visitor’s **own badge** (the request) instead.', data: { box: 'h2', note: 'No request data in fields' } },
+              { title: 'In one line', short: 'Recap', focus: ['street', 'cams', 'book'], idea: 'Cameras write slips, the postman files them, the book keeps them forever.', text: 'Requests walk the street, **cameras** (aspects) write a slip at each house, the **mailbox and postman** (async queue) carry it away, and the **append-only book** answers who did what, and when.', data: { note: 'Audit trail in one picture' } }
+            ], 'street')
           }
         ]
       }
